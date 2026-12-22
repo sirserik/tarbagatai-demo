@@ -169,6 +169,7 @@ form .gold { padding: 0.8125rem; }
 @media (max-width: 900px) and (min-height: 521px) {
   .stage { min-height: 0; }
   .eye { display: none; }
+  .slide { align-self: start; }
   .hero { display: block; }
   .bg { height: clamp(22rem, 50vw, 28rem); object-position: 92% 50%; }
   .hero::after { height: clamp(22rem, 50vw, 28rem); background: linear-gradient(transparent 55%, var(--bg) 99%); }
