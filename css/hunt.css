@@ -94,6 +94,7 @@ main h3 { color: var(--gold2); font-size: 1.1875rem; margin-bottom: 0.375rem; }
 .map > img { width: 4rem; height: 4rem; border-radius: 22%; flex: none; }
 .map > div { flex: 1; min-width: 0; }
 .map h3 { color: var(--gold); font-size: 1.125rem; }
+.map .note { margin-top: .375rem; color: var(--cream); }
 .map .steps li:last-child { border-bottom: 0; padding-bottom: 0; }
 .map .get { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: .625rem; }
 .map .get .gold .arrow { transform: rotate(90deg); }
