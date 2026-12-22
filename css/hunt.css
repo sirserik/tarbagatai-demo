@@ -104,7 +104,7 @@ form .gold { padding: 0.8125rem; }
 @media (min-width: 1081px) { .strip p { white-space: nowrap; } }
 /* Герб с надписью */
 .seal, .emblem { display: flex; flex-direction: column; align-items: center; gap: .45rem; text-align: center; }
-.seal .coin { width: clamp(9.75rem, 23vh, 12.5rem); transition: transform .5s; transform: perspective(40rem) rotateY(var(--turn, 0deg)); }
+.seal .coin { width: clamp(8.25rem, 19.5vh, 10.6rem); transition: transform .5s; transform: perspective(40rem) rotateY(var(--turn, 0deg)); }
 .seal .word { width: 13.5rem; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 6px rgba(0, 0, 0, .8)); }
 .about .emblem .word { width: 15.5rem; }
 .emblem { flex: none; }
