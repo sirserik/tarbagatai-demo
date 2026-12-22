@@ -94,7 +94,7 @@ main h3 { color: var(--gold2); font-size: 1.1875rem; margin-bottom: 0.375rem; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .full { grid-column: 1 / -1; }
 label { font-size: 0.875rem; }
-input, select, textarea { display: block; width: 100%; margin-top: 0.3125rem; font: inherit; font-size: 1rem; color: var(--cream); background: var(--tint); border: 1px solid rgba(210, 171, 99, .55); border-radius: 0.375rem; padding: 0.625rem 0.75rem; color-scheme: dark; }
+input, select, textarea { display: block; width: 100%; margin-top: 0.3125rem; font: inherit; font-size: 1rem; color: var(--cream); background: var(--bg); border: 1px solid rgba(210, 171, 99, .55); border-radius: 0.375rem; padding: 0.625rem 0.75rem; color-scheme: dark; }
 form .gold { padding: 0.8125rem; }
 .foot a { text-decoration: underline; text-underline-offset: 3px; }
 .foot { display: flex; flex-wrap: wrap; gap: 0.375rem 1.75rem; padding: 1.5rem 0; border-top: 1px solid var(--line); font-size: 0.8125rem; }
