@@ -26,7 +26,8 @@ h1, h2, .brand b { font-family: "Source Serif 4", Georgia, serif; color: var(--c
 .bar .wrap, .menu, .menu nav { display: flex; align-items: center; }
 .bar .wrap { min-height: 4.5625rem; justify-content: space-between; gap: 1.5rem; }
 .brand { display: flex; align-items: center; gap: 0.5rem; flex: none; }
-.brand img { width: 3.125rem; }
+.brand img { width: 3.75rem; transition: transform .25s; }
+.brand a:hover img { transform: scale(1.06); }
 .brand b { display: block; font-size: 1.25rem; line-height: 1.15; color: var(--gold2); font-weight: 500; }
 .brand small { display: block; line-height: 1.5; font-size: 0.5938rem; color: var(--gold2); white-space: nowrap; }
 .brand i { font-style: normal; opacity: .6; margin: 0 3px; }
