@@ -103,7 +103,7 @@ form .gold { padding: 0.8125rem; }
 @media (min-width: 1081px) { .strip p { white-space: nowrap; } }
 /* Герб с надписью */
 .seal, .emblem { display: flex; flex-direction: column; align-items: center; gap: .45rem; text-align: center; }
-.seal img { width: 8rem; }
+.seal .coin { width: 9rem; transition: transform .5s; transform: perspective(40rem) rotateY(var(--turn, 0deg)); }
 .seal .word { width: 13.5rem; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 6px rgba(0, 0, 0, .8)); }
 .about .emblem .word { width: 15.5rem; }
 .emblem { flex: none; }
@@ -120,7 +120,7 @@ form .gold { padding: 0.8125rem; }
 .slide { transition: opacity .5s, transform .6s; }
 .slide[inert] { transform: translateY(1rem); }
 .seal { transition: transform .4s; }
-.seal:hover { transform: scale(1.07); }
+.seal:hover .coin { transform: perspective(40rem) rotateY(24deg) scale(1.06); }
 .arrows { display: flex; align-items: center; }
 .arrows button { min-width: 2.4rem; min-height: 2.4rem; align-items: center; justify-content: center; }
 .dots { display: flex; }
@@ -173,7 +173,7 @@ form .gold { padding: 0.8125rem; }
   .hero::before { content: ""; position: absolute; z-index: 1; inset: clamp(18rem, 50vw, 28rem) 0 0; background: var(--bg); }
   .hero .wrap { padding: calc(clamp(18rem, 50vw, 28rem) - 1rem) 0 1.75rem; }
   .seal { top: .8rem; bottom: auto; flex-direction: row; gap: .6rem; text-align: left; padding: .4rem .7rem .4rem .45rem; border-radius: .6rem; background: rgba(24, 18, 12, .62); }
-  .seal img { width: 3.4rem; }
+  .seal .coin { width: 4rem; }
   .seal .word { width: 11.5rem; filter: none; }
 }
 /* Телефон боком */
@@ -186,7 +186,7 @@ form .gold { padding: 0.8125rem; }
   .eye { margin-bottom: .4rem; font-size: .85rem; }
   .chips { margin: .7rem 0; max-width: 60%; }
   .seal { bottom: .8rem; flex-direction: row; gap: .6rem; text-align: left; padding: .4rem .7rem .4rem .45rem; border-radius: .6rem; background: rgba(24, 18, 12, .62); }
-  .seal img { width: 3rem; }
+  .seal .coin { width: 3.6rem; }
   .seal .word { width: 11.5rem; filter: none; }
 }
 @media (max-width: 760px) {

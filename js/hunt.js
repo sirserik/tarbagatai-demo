@@ -27,6 +27,7 @@ hero.addEventListener('touchend', e => {
 // Фото чуть сдвигается за мышкой
 if (!calm && matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => {
   hero.style.setProperty('--px', `${(.5 - e.clientX / innerWidth) * 1.6}%`);
+  hero.style.setProperty('--turn', `${(e.clientX / innerWidth - .5) * 22}deg`);
   hero.style.setProperty('--py', `${(.5 - e.clientY / innerHeight) * 1.6}%`);
 });
 
