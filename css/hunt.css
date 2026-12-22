@@ -58,7 +58,7 @@ h1, h2, .brand b { font-family: "Source Serif 4", Georgia, serif; color: var(--c
 .chips li { display: flex; align-items: center; gap: 0.4375rem; border: 1px solid rgba(220, 200, 165, .3); background: rgba(50, 40, 30, .6); border-radius: 0.375rem; padding: 0.3125rem 0.5rem; font-size: 0.7188rem; text-transform: uppercase; color: var(--cream); }
 .chips .ico { color: var(--gold); }
 .acts { display: flex; flex-wrap: wrap; gap: 0.9375rem; }
-.seal { position: absolute; right: 0; bottom: 1.1rem; filter: drop-shadow(0 0.25rem 0.75rem rgba(0, 0, 0, .5)); }
+.seal { position: absolute; right: calc(-1 * clamp(0rem, (100vw - 72rem) / 2 - 1rem, 5.5rem)); bottom: .7rem; filter: drop-shadow(0 0.25rem 0.75rem rgba(0, 0, 0, .5)); }
 .strip { background: #2d241a; border-top: 1px solid var(--gold); font-size: 0.8125rem; text-transform: uppercase; color: var(--gold2); }
 .strip .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 2.375rem; }
 .strip span + span::before { content: "•"; margin: 0 0.5rem; }
@@ -104,7 +104,7 @@ form .gold { padding: 0.8125rem; }
 @media (min-width: 1081px) { .strip p { white-space: nowrap; } }
 /* Герб с надписью */
 .seal, .emblem { display: flex; flex-direction: column; align-items: center; gap: .45rem; text-align: center; }
-.seal .coin { width: 9rem; transition: transform .5s; transform: perspective(40rem) rotateY(var(--turn, 0deg)); }
+.seal .coin { width: clamp(9.75rem, 23vh, 12.5rem); transition: transform .5s; transform: perspective(40rem) rotateY(var(--turn, 0deg)); }
 .seal .word { width: 13.5rem; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 6px rgba(0, 0, 0, .8)); }
 .about .emblem .word { width: 15.5rem; }
 .emblem { flex: none; }
@@ -169,13 +169,13 @@ form .gold { padding: 0.8125rem; }
 @media (max-width: 900px) and (min-height: 521px) {
   .stage { min-height: 0; }
   .hero { display: block; }
-  .bg { height: clamp(18rem, 50vw, 28rem); object-position: 92% 50%; }
-  .hero::after { height: clamp(18rem, 50vw, 28rem); background: linear-gradient(transparent 55%, var(--bg) 99%); }
-  .hero::before { content: ""; position: absolute; z-index: 1; inset: clamp(18rem, 50vw, 28rem) 0 0; background: var(--bg); }
-  .hero .wrap { padding: calc(clamp(18rem, 50vw, 28rem) - 1rem) 0 1.75rem; }
-  .seal { top: .8rem; bottom: auto; flex-direction: row; gap: .6rem; text-align: left; padding: .4rem .7rem .4rem .45rem; border-radius: .6rem; background: rgba(24, 18, 12, .62); }
-  .seal .coin { width: 4rem; }
-  .seal .word { width: 11.5rem; filter: none; }
+  .bg { height: clamp(22rem, 50vw, 28rem); object-position: 92% 50%; }
+  .hero::after { height: clamp(22rem, 50vw, 28rem); background: linear-gradient(transparent 55%, var(--bg) 99%); }
+  .hero::before { content: ""; position: absolute; z-index: 1; inset: clamp(22rem, 50vw, 28rem) 0 0; background: var(--bg); }
+  .hero .wrap { padding: calc(clamp(22rem, 50vw, 28rem) - 1rem) 0 1.75rem; }
+  .seal { right: 0; top: .6rem; bottom: auto; flex-direction: row; gap: .6rem; text-align: left; padding: .4rem .7rem .4rem .45rem; border-radius: .6rem; background: rgba(24, 18, 12, .62); }
+  .seal .coin { width: 4.5rem; }
+  .seal .word { width: 10.5rem; filter: none; }
 }
 /* Телефон боком */
 @media (max-height: 520px) {
@@ -186,9 +186,9 @@ form .gold { padding: 0.8125rem; }
   .lead { font-size: .9rem; margin-top: .5rem; }
   .eye { margin-bottom: .4rem; font-size: .85rem; }
   .chips { margin: .7rem 0; max-width: 60%; }
-  .seal { bottom: .8rem; flex-direction: row; gap: .6rem; text-align: left; padding: .4rem .7rem .4rem .45rem; border-radius: .6rem; background: rgba(24, 18, 12, .62); }
-  .seal .coin { width: 3.6rem; }
-  .seal .word { width: 11.5rem; filter: none; }
+  .seal { right: 0; top: .3rem; bottom: auto; flex-direction: row; gap: .6rem; text-align: left; padding: .4rem .7rem .4rem .45rem; border-radius: .6rem; background: rgba(24, 18, 12, .62); }
+  .seal .coin { width: 3.4rem; }
+  .seal .word { width: 10.5rem; filter: none; }
 }
 @media (max-width: 760px) {
   .strip .wrap { grid-template-columns: 1fr auto; }
