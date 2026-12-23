@@ -46,7 +46,7 @@ ul, ol { list-style: none; }
 .card-title { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem 0.5rem; white-space: nowrap; color: var(--navy); text-transform: uppercase; line-height: 1.2; font-size: clamp(0.6875rem, 1.12vw, 1rem); flex: 1; }
 .card-title b { min-width: 0; }
 .card .btn { align-self: center; }
-.card-hunt .btn, .card-hunt:hover .btn { background: linear-gradient(#e3c07b, #bd9048); color: #2a1f10; }
+.card .btn, .card:hover .btn { background: linear-gradient(#e3c07b, #bd9048); color: #2a1f10; }
 .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0; padding: 0.625rem 1.25rem; font-size: 0.8125rem; color: var(--navy); }
 .foot span + span::before { content: "•"; margin: 0 0.5625rem; }
 
