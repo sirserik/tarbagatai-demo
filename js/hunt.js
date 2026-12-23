@@ -38,12 +38,14 @@ const spy = new IntersectionObserver(list => list.forEach(s => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main section').forEach(s => spy.observe(s));
 
-// Выбор тура: щелчок по карточке отмечает её и ставит в форму
-const tour = document.querySelector('[name=tour]');
+// Выбор тура: щелчок по карточке отмечает её и добавляет тур в сообщение WhatsApp
+const request = document.querySelector('form[data-wa]');
+const hello = request.dataset.hello;
 const cards = [...document.querySelectorAll('.tours article')];
-const mark = () => cards.forEach((c, i) => c.classList.toggle('chosen', i === tour.selectedIndex));
-cards.forEach((c, i) => c.addEventListener('click', () => { tour.selectedIndex = i; mark(); }));
-tour.addEventListener('change', mark);
+cards.forEach(c => c.addEventListener('click', () => {
+  cards.forEach(x => x.classList.toggle('chosen', x === c));
+  request.dataset.hello = `${hello}\n${request.dataset.tourLabel}: ${c.querySelector('[data-tour]').dataset.tour}`;
+}));
 
 // Просмотр фото
 const view = document.querySelector('.view');
