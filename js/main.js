@@ -9,7 +9,10 @@ if (logo && !calm && matchMedia('(hover: hover)').matches) {
 
 // Кнопки «Обсудить задачу» открывают окно заявки
 const ask = document.getElementById('ask');
-document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => ask.showModal()));
+document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.ask) ask.querySelector('textarea').value = b.dataset.ask;   // карточка услуги подставляет своё название
+  ask.showModal();
+}));
 
 // Текущее направление в ленте всегда на виду
 const tab = document.querySelector('.tabs [aria-current]');

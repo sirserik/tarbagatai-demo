@@ -1,0 +1,100 @@
+/* «Юридические услуги» по макету заказчика: тёмно-синий и золото */
+.law { --gold: #e9c25f; --edge: #5b7bab; background: linear-gradient(#1d3154, #2c4a75 45%, #2c4a75 60%, #203556); color: #fff; font-family: Inter, system-ui, sans-serif; }
+.law h1, .law h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; color: #fff; }
+.law h3 { font-family: inherit; }
+
+/* Шапка */
+.law .top { background: linear-gradient(#172742, #1c2f50); color: #fff; box-shadow: 0 1px 0 var(--edge); }
+.law .top .wrap { min-height: 4.5rem; gap: 1rem; }
+.law-brand { display: flex; align-items: center; gap: .7rem; padding-right: 1.1rem; border-right: 1px solid var(--gold); line-height: 1.25; white-space: nowrap; }
+.law-brand img { width: 3.1rem; }
+.law-brand b { display: block; font-size: 1rem; }
+.law-brand small { color: var(--gold); font-size: .75rem; }
+.law .top-menu { flex: 1; }
+.law .top-menu nav { display: flex; align-items: center; gap: 1.15rem; font-size: .84rem; white-space: nowrap; }
+.law .top-menu nav a { padding: .6rem 0; border-bottom: 2px solid transparent; }
+.law .top-menu nav a:hover { color: var(--gold); }
+.law .top-menu nav [aria-current] { font-weight: 700; border-color: var(--gold); }
+.law .top-menu nav .law-home, .law-call { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--edge); border-radius: 50%; background: #2a446d; color: var(--gold); flex: none; }
+.law .top-menu nav .law-home .ico, .law-call .ico { width: 1.4rem; height: 1.4rem; }
+.law-home span, .law .top-menu nav .law-contacts { display: none; }
+.law .langs a { padding-inline: .45rem; }
+.law .langs a + a { border-color: var(--edge); }
+.law .langs [aria-current] { color: var(--gold); }
+.law .burger { color: #fff; }
+
+/* Первый экран. Фото прижато к правому краю окна, высота считается от его ширины */
+.law-hero { position: relative; min-height: 29.2vw; display: flex; align-items: center; }
+.law-pic { position: absolute; right: 0; top: 0; width: 60.7%; }
+.law-photo { display: block; width: 100%; height: auto; overflow: visible; }
+.law-seal { position: absolute; left: 87.4%; top: 69.7%; width: 25%; transform: translate(-50%, -50%); }
+.law-seal img { filter: drop-shadow(0 .4rem .8rem rgba(5, 15, 40, .5)); }
+.law-text { position: relative; width: calc(50% - 10.5vw); padding: 1.5rem 0; } /* до золотой дуги */
+.law .crumbs { color: #dfe7f5; margin-bottom: .75rem; }
+.law .crumbs a { color: var(--gold); }
+.law h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.05; overflow-wrap: break-word; }
+.law-text > p { font-size: 1.06rem; margin: .9rem 0 1.4rem; color: #e6ecf7; }
+.law-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; width: 114%; }
+.law .btn, .law .btn:hover { background: linear-gradient(#f6dc8d, #d9a941); color: #1b2c50; border-radius: 2rem; padding: .7rem .8rem .7rem 1.5rem; font-weight: 700; white-space: nowrap; box-shadow: 0 0 1.1rem rgba(240, 200, 95, .35); }
+.law .btn:hover { filter: brightness(1.07); }
+.law .btn i { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 2px solid; border-radius: 50%; }
+.law-note { flex: 1 1 13rem; display: flex; align-items: center; gap: .8rem; padding-left: 1.4rem; border-left: 1px solid var(--gold); font-size: .84rem; line-height: 1.35; color: #e6ecf7; }
+.law-note .ico { width: 2.6rem; height: 2.6rem; stroke-width: 1.1; color: var(--gold); }
+
+/* Услуги */
+.law main { padding-bottom: 1.5rem; }
+.law h2 { font-size: 2.1rem; }
+.law main > h2 { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin: 1rem 0 1.4rem; text-align: center; }
+.law main > h2::before, .law main > h2::after { content: ""; flex: 1; max-width: 17rem; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.law main > h2::after { transform: scaleX(-1); }
+.law .services { gap: 1rem; }
+.law .services li, .law .services li:hover { position: relative; display: flex; align-items: center; gap: .75rem; padding: .85rem; border: 1px solid var(--edge); border-radius: 1rem; background: linear-gradient(#3d5b87, #2d4a75); box-shadow: 0 .4rem 1rem rgba(8, 20, 50, .35); }
+.law .services li:hover { background: linear-gradient(#486a9b, #355583); border-color: var(--gold); }
+.law .services li::before, .law .services li::after { content: ""; position: absolute; left: 25%; right: 25%; height: 2px; background: linear-gradient(90deg, transparent, #f6dc8d, transparent); }
+.law .services li::before { top: -1px; }
+.law .services li::after { bottom: -1px; }
+.law .services div { flex: 1; min-width: 0; }
+.law .services h3 { font-size: 1.06rem; line-height: 1.25; margin-bottom: .2rem; }
+.law .services h3 button { all: unset; cursor: pointer; color: #fff; }
+.law .services h3 button::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 1rem; }
+.law .services h3 button:focus-visible::after { outline: 3px solid var(--gold); outline-offset: 2px; }
+.law .services p { font-size: .875rem; line-height: 1.4; color: #dbe4f3; }
+.law-ico { display: grid; place-items: center; width: 4rem; height: 4rem; border: 2px solid var(--gold); border-radius: 50%; background: #243d64; color: var(--gold); flex: none; }
+.law-ico .ico { width: 2.6rem; height: 2.6rem; stroke-width: 1.2; }
+.law .services li > i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: linear-gradient(#f6dc8d, #d9a941); color: #1b2c50; flex: none; transition: transform .2s; }
+.law .services li:hover > i { transform: translateX(.25rem); }
+
+/* Горы и подвал */
+.law-mountains { width: 100%; min-height: 7rem; object-fit: cover; object-position: 60% 100%; -webkit-mask: linear-gradient(transparent, #000 17%); mask: linear-gradient(transparent, #000 17%); }
+.law .foot { background: #16253f; color: #dbe4f3; }
+.law .foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1140px) {
+  .law .top .wrap { gap: .5rem; min-height: 4rem; }
+  .law-brand { border: 0; padding: 0; margin-right: auto; }
+  .law .burger { display: block; margin-right: -.6rem; }
+  .law .top-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: .5rem 1.25rem 1.25rem; background: #1c2f50; box-shadow: 0 1rem 1.5rem rgba(5, 15, 40, .5); }
+  .law .top-menu.open { display: block; }
+  .law .top-menu nav { display: grid; gap: 0; }
+  .law .top-menu nav a, .law .top-menu nav .law-home, .law .top-menu nav .law-contacts { display: flex; justify-content: flex-start; gap: .75rem; width: auto; height: auto; padding: .75rem 0; font-size: 1rem; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; background: none; }
+  .law-home span { display: inline; }
+}
+@media (max-width: 1000px) {
+  .law-hero { display: block; }
+  .law-pic { position: relative; width: 100%; overflow: hidden; }
+  .law-acts { width: 100%; }
+  .law-text { width: 100%; padding: .5rem 0 1.5rem; }
+}
+@media (max-width: 640px) {
+  .law-brand small { display: none; }
+  .law-brand img { width: 2.6rem; }
+  .law-brand b { font-size: .8rem; }
+  .law-note { padding: 0; border: 0; }
+  .law h2 { font-size: 1.7rem; }
+  .law .services { gap: .8rem; }
+  .law-ico { width: 3.6rem; height: 3.6rem; }
+  .law-ico .ico { width: 2.1rem; height: 2.1rem; }
+}
+@media (max-width: 480px) { .law-call { display: none; } }
+@media (max-width: 400px) { .law .langs a { padding-inline: .3rem; font-size: .75rem; } .law-brand { gap: .4rem; } .law-brand b { font-size: .7rem; } }
+.law dialog h2 { color: var(--navy); font-size: 1.5rem; }
