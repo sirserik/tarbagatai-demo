@@ -9,8 +9,13 @@ function show(i) {
   slides.forEach((s, k) => { s.inert = k !== now; });
   dots.forEach((d, k) => { if (k === now) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
 }
-const auto = calm ? 0 : setInterval(() => { if (!hero.matches(':hover') && scrollY < innerHeight / 2) show(now + 1); }, 6000);
-const manual = i => { clearInterval(auto); show(i); };
+// Фоны второго и третьего слайда грузятся после всей страницы, чтобы не задерживать первый экран
+const bgs = [...document.querySelectorAll('.bg')];
+const loadBgs = () => bgs.forEach(b => { if (b.dataset.srcset) { b.srcset = b.dataset.srcset; delete b.dataset.srcset; } });
+if (document.readyState === 'complete') loadBgs(); else addEventListener('load', loadBgs);
+const ready = i => { const b = bgs[i % bgs.length]; return b.currentSrc && b.complete; };
+const auto = calm ? 0 : setInterval(() => { if (!hero.matches(':hover') && scrollY < innerHeight / 2 && ready(now + 1)) show(now + 1); }, 6000);
+const manual = i => { clearInterval(auto); loadBgs(); show(i); };
 document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => manual(now + Number(b.dataset.step))));
 dots.forEach(d => d.addEventListener('click', () => manual(Number(d.dataset.to))));
 document.querySelector('.arrows').addEventListener('keydown', e => {
