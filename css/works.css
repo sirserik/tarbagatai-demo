@@ -24,13 +24,12 @@
 .licence:hover { border-color: var(--gold); }
 .licence .ico { width: 1.3rem; height: 1.3rem; color: var(--gold); flex: none; }
 .licence .arrow { margin-left: auto; color: var(--gold); flex: none; }
-/* Окно с лицензией: страницы одна под другой, заголовок и крестик всегда на виду */
+/* Окно с лицензией: страницы одна под другой, крестик всегда на виду, без заголовка (просьба заказчика) */
 .doc { width: min(56rem, 100% - 2rem); max-width: none; height: calc(100dvh - 2rem); max-height: none; padding: 0; overflow: hidden; background: #dfe6e4; }
 .doc[open] { display: flex; flex-direction: column; }
-.doc header { position: relative; flex: none; padding: .9rem 3.75rem .9rem 1.25rem; background: #fff; border-bottom: 1px solid #c9d3d0; }
-.doc header h2 { margin: 0; font-size: 1.1rem; line-height: 1.3; color: var(--ink); text-align: left; }
-.doc header h2::before, .doc header h2::after { content: none; }
-.doc header .close { top: 50%; right: .5rem; transform: translateY(-50%); }
+.doc header { flex: none; display: flex; justify-content: flex-end; padding: 0 .5rem; background: #fff; border-bottom: 1px solid #c9d3d0; }
+.doc header .close { position: static; }
+.doc > div:focus { outline: none; }
 .doc > div { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 1rem; display: grid; gap: 1rem; }
 .doc img { width: 100%; height: auto; background: #fff; box-shadow: 0 .15rem .6rem rgba(0, 0, 0, .2); }
 @media (max-width: 760px) { .doc { width: 100%; height: 100dvh; border-radius: 0; } .doc > div { padding: .5rem; gap: .5rem; } }
