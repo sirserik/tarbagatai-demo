@@ -49,7 +49,8 @@
 .works-foot { background: var(--foot); border-top: 1px solid var(--edge); color: var(--soft); font-size: .8125rem; }
 .works-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: .8rem; }
 .works-foot .law-brand { border: 0; }
-.works-foot nav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.works-foot nav { text-align: right; text-wrap: balance; }
+.works-foot nav a { display: inline-block; white-space: nowrap; }
 .works-foot nav a:not(:last-child)::after { content: "•"; margin: 0 .5rem; }
 .works-foot a:hover { color: var(--gold); }
 .works-foot p { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .2rem 1.5rem; margin-top: .4rem; }
@@ -72,7 +73,9 @@
 @media (max-width: 1000px) {
   .works .law-pic, .works .law-text { width: 100%; }
   .works-foot .wrap { flex-direction: column; align-items: flex-start; }
-  .works-foot nav, .works-foot p { justify-content: flex-start; }
+  .works-foot nav { text-align: left; }
+  .works-foot nav a, .works-foot p a { padding-block: .4rem; }
+  .works-foot p { justify-content: flex-start; align-items: center; }
 }
 @media (max-width: 640px) {
   .law-brand small { display: none; }
@@ -89,3 +92,15 @@
   .works .law-brand { padding-right: .7rem; }
   .works .top-menu nav { gap: .6rem; font-size: .77rem; }
 }
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .works-notes { padding-left: .9rem; }
+  .works .law-note { gap: .5rem; font-size: .8rem; }
+  .works .law-note .ico { width: 2rem; height: 2rem; }
+  .licence { padding-inline: .6rem; }
+}
+/* Планшет: шаги в два столбца, фото «Проектирования» не на весь экран */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .works .steps li:nth-child(2)::after { content: none; }
+  .teal .law-pic { width: 32rem; margin-inline: auto; overflow: visible; }
+}
+@media (max-width: 400px) { .works .langs { gap: 0; } .works .langs a { padding-inline: .28rem; } }

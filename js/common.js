@@ -12,7 +12,7 @@ document.addEventListener('click', e => { if (!e.target.closest('header') || e.t
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 // Блоки появляются, когда до них долистали
-const blocks = document.querySelectorAll('.services li, .steps li, .cta, .others a, .cols li, .tours article, .gallery button, main h2, .intro, .emblem');
+const blocks = document.querySelectorAll('.services li, .steps li, .cta, .others a, .tours article, .gallery button, main h2, .intro, .emblem');
 const seen = new IntersectionObserver(list => list.forEach(item => {
   if (!item.isIntersecting) return;
   item.target.classList.add('seen');

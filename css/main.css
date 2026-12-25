@@ -150,7 +150,7 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
   .top .wrap { gap: .5rem; }
   .burger { display: block; margin-right: -.6rem; }
   .top-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: .5rem 1.25rem 1.25rem; flex-direction: column; align-items: stretch; gap: .75rem; box-shadow: 0 1rem 1.5rem rgba(5, 40, 90, .2); }
-  .top-menu.open { display: flex; animation: rise .25s; }
+  .top-menu.open { display: flex; animation: rise .25s; max-height: calc(100dvh - 3rem); overflow-y: auto; }
   .top-menu nav { display: grid; }
   .top-menu nav a { display: flex; align-items: center; gap: .75rem; padding: .75rem 0; font-size: 1rem; font-weight: 600; border-bottom: 1px solid var(--line); }
   .top-menu .tel { font-size: 1.1rem; padding: .5rem 0; }

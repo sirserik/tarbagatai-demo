@@ -79,7 +79,7 @@
   .law-brand { border: 0; padding: 0; margin-right: auto; }
   .law .burger { display: block; margin-right: -.6rem; }
   .law .top-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: .5rem 1.25rem 1.25rem; background: #1c2f50; box-shadow: 0 1rem 1.5rem rgba(5, 15, 40, .5); }
-  .law .top-menu.open { display: block; }
+  .law .top-menu.open { display: block; max-height: calc(100dvh - 4rem); overflow-y: auto; }
   .law .top-menu nav { display: grid; gap: 0; }
   .law .top-menu nav a, .law .top-menu nav .law-home, .law .top-menu nav .law-contacts { display: flex; justify-content: flex-start; gap: .75rem; width: auto; height: auto; padding: .75rem 0; font-size: 1rem; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; background: none; }
   .law-home span { display: inline; }
@@ -102,3 +102,24 @@
 @media (max-width: 480px) { .law-call { display: none; } }
 @media (max-width: 400px) { .law .langs a { padding-inline: .3rem; font-size: .75rem; } .law-brand { gap: .4rem; } .law-brand b { font-size: .7rem; } }
 .law dialog h2 { color: var(--navy); font-size: 1.5rem; }
+@media (min-width: 1141px) and (max-width: 1270px) {
+  .law .top .wrap { gap: .6rem; }
+  .law .top-menu nav { gap: .8rem; font-size: .8rem; }
+}
+@media (max-width: 640px) {
+  .law .services { grid-template-columns: minmax(0, 1fr); }
+  .law .foot a { display: inline-block; padding: .4rem .75rem; }
+}
+/* Самые узкие телефоны, 320 px */
+@media (max-width: 350px) {
+  .law-brand b { font-size: .64rem; }
+  .law-brand img { width: 2.2rem; }
+  .law .top .wrap { gap: .3rem; }
+  .law h1 { font-size: 1.8rem; }
+  .law .services li, .law .services li:hover { gap: .6rem; padding: .75rem .65rem; }
+  .law .services h3 { font-size: 1rem; }
+  .law-ico { width: 3rem; height: 3rem; }
+  .law-ico .ico { width: 1.8rem; height: 1.8rem; }
+}
+@media (max-width: 380px) { :lang(kk) .law-brand, .law-brand:lang(kk) { white-space: normal; } }
+@media (max-width: 350px) { .law-brand { white-space: normal; } }

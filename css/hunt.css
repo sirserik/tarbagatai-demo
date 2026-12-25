@@ -78,8 +78,6 @@ main h3 { color: var(--gold2); font-size: 1.1875rem; margin-bottom: 0.375rem; }
 .text li:first-child { border-top: 0; padding-top: 0; }
 .text > p { grid-column: 1 / -1; }
 .text b { color: var(--gold2); font-weight: 600; }
-.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
-.cols li { border-top: 1px solid var(--line); padding-top: 1rem; }
 .tours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.125rem; margin-top: 2rem; }
 .tours article { border: 1px solid var(--line); border-radius: 0.5rem; padding: 1.5rem; display: flex; flex-direction: column; background: var(--bg); }
 .tours h3 { font-size: 1.375rem; }
@@ -114,7 +112,7 @@ input, select, textarea { display: block; width: 100%; margin-top: 0.3125rem; fo
 select { -webkit-appearance: none; appearance: none; padding-right: 2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d2ab63' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .7rem center; background-size: 1rem; }
 #request .tel + br + .glass { margin-top: 1.5rem; }
 form .gold { padding: 0.8125rem; }
-.foot a { text-decoration: underline; text-underline-offset: 3px; }
+.foot a { display: inline-block; padding-block: .4rem; margin-block: -.4rem; text-decoration: underline; text-underline-offset: 3px; }
 .foot { display: flex; flex-wrap: wrap; gap: 0.375rem 1.75rem; padding: 1.5rem 0; border-top: 1px solid var(--line); font-size: 0.8125rem; }
 
 
@@ -153,6 +151,16 @@ form .gold { padding: 0.8125rem; }
 .gallery button:nth-child(3) { order: 4; }
 .gallery img { border-radius: 0; transition: transform .6s; }
 .gallery button:hover img { transform: scale(1.06); }
+/* Животные: три птицы в первом ряду, четыре зверя во втором, название под фото */
+.gallery.animals { grid-template-columns: repeat(12, 1fr); }
+.animals + .gallery { margin-top: .875rem; }
+.animals button { display: flex; flex-direction: column; grid-column: span 3; order: 0; text-align: left; background: var(--bg); }
+.animals button:nth-child(-n + 3) { grid-column: span 4; }
+.gallery.animals button:nth-child(3) { order: 0; }
+.gallery.animals img { height: auto; aspect-ratio: 3 / 2; }
+.animals span { position: relative; flex: 1; width: 100%; padding: .7rem 1rem .85rem; background: var(--bg); color: var(--cream); }
+.animals b { display: block; font-size: 1.125rem; color: var(--gold2); }
+.animals small { display: block; font-size: .8125rem; line-height: 1.35; }
 .view { margin: auto; border: 0; background: none; color: var(--cream); width: min(75rem, 94vw); max-height: 94vh; overflow: visible; }
 .view::backdrop { background: rgba(12, 9, 6, .92); }
 .view img { width: 100%; max-height: 80vh; object-fit: contain; }
@@ -212,11 +220,18 @@ form .gold { padding: 0.8125rem; }
   .strip .wrap { grid-template-columns: 1fr auto; }
   .strip a { display: none; }
   main section { padding-block: 2.9rem; }
-  .text, .cols, .tours, .split, form { grid-template-columns: 1fr; }
-  .cols, .split { gap: 1.5rem; }
+  .text, .tours, .split, form { grid-template-columns: 1fr; }
+  .split { gap: 1.5rem; }
   .gallery { grid-template-columns: 1fr 1fr; gap: .5rem; }
   .gallery button:nth-child(3) { order: 0; }
   .gallery img { height: 34vw; }
+  .gallery.animals { grid-template-columns: 1fr 1fr; }
+  .animals + .gallery { margin-top: .5rem; }
+  .animals button, .animals button:nth-child(-n + 3) { grid-column: auto; }
+  .animals button:first-child { grid-column: 1 / -1; }
+  .animals span { padding: .5rem .7rem .65rem; }
+  .animals b { font-size: 1rem; }
+  .animals small { font-size: .75rem; }
   .map { padding: 1rem; gap: .875rem; }
   .map > img { width: 3rem; height: 3rem; }
   .about { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
