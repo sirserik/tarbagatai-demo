@@ -14,6 +14,10 @@ document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click',
   ask.showModal();
 }));
 
+// Плашка «Лицензия…» открывает окно с документом
+const doc = document.getElementById('doc');
+if (doc) document.querySelector('[data-doc]').addEventListener('click', () => { doc.showModal(); doc.querySelector('div').scrollTop = 0; });
+
 // Текущее направление в ленте всегда на виду
 const tab = document.querySelector('.tabs [aria-current]');
 if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 20;
