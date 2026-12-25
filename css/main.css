@@ -12,7 +12,7 @@ ul, ol { list-style: none; }
 .ico { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* Верхняя полоса */
-.top { background: #fff; color: var(--navy); font-size: 0.875rem; position: relative; z-index: 2; }
+.top { background: rgba(160, 226, 240, .65); color: var(--navy); font-size: 0.875rem; position: relative; z-index: 2; }
 .top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 3rem; }
 .top-name { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0 auto 0 -.6rem; }
 .top-name .ico { width: 1.6rem; height: 1.6rem; }
@@ -84,7 +84,11 @@ h1, h2, h3, .choose, .card-title b { font-family: Opium, Pragmatica, Inter, sans
 .choose { font-weight: 500; font-size: 1.3rem; letter-spacing: .02em; }
 
 /* Меню */
-.top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 var(--line); }
+.top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+body:not(.law) .top { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.top .langs a + a { border-color: rgba(11, 42, 120, .3); }
+.top .btn-line { background: rgba(255, 255, 255, .5); border-color: rgba(11, 42, 120, .35); }
+.top .btn-line:hover { background: #fff; border-color: var(--navy); }
 .top-menu { display: flex; align-items: center; gap: 1.5rem; }
 .top-menu nav { display: none; }
 .burger { display: none; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--navy); cursor: pointer; position: relative; flex: none; }
@@ -149,7 +153,7 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
 @media (max-width: 760px) {
   .top .wrap { gap: .5rem; }
   .burger { display: block; margin-right: -.6rem; }
-  .top-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: .5rem 1.25rem 1.25rem; flex-direction: column; align-items: stretch; gap: .75rem; box-shadow: 0 1rem 1.5rem rgba(5, 40, 90, .2); }
+  .top-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #dff4f9; padding: .5rem 1.25rem 1.25rem; flex-direction: column; align-items: stretch; gap: .75rem; box-shadow: 0 1rem 1.5rem rgba(5, 40, 90, .2); }
   .top-menu.open { display: flex; animation: rise .25s; max-height: calc(100dvh - 3rem); overflow-y: auto; }
   .top-menu nav { display: grid; }
   .top-menu nav a { display: flex; align-items: center; gap: .75rem; padding: .75rem 0; font-size: 1rem; font-weight: 600; border-bottom: 1px solid var(--line); }
