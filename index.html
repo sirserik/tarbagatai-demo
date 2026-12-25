@@ -17,11 +17,11 @@
 <link rel="stylesheet" href="css/main.css?v=ad7a54fc">
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/common.js?v=b08e1cfe" defer></script>
-<script src="js/main.js?v=b686f364" defer></script>
+<script src="js/main.js?v=243028e8" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '372058f6b87f' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '656c806d112f' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();

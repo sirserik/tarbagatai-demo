@@ -21,11 +21,11 @@
 <link rel="stylesheet" href="css/works.css?v=2847a14c">
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/common.js?v=b08e1cfe" defer></script>
-<script src="js/main.js?v=b686f364" defer></script>
+<script src="js/main.js?v=243028e8" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '372058f6b87f' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '656c806d112f' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -65,5 +65,5 @@
 <label>Направление<select name="area"><option>Рекламные услуги</option><option>Строительство</option><option>Юридические услуги</option><option selected>Проектирование</option><option>Охота и туризм</option></select></label>
 <label>Что нужно сделать<textarea name="msg" rows="4"></textarea></label><button class="btn">Написать в WhatsApp <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></form></dialog>
 <dialog id="doc" class="doc" aria-labelledby="doc-h"><header><h2 id="doc-h">Лицензия на проектирование, II категория</h2><button class="close" aria-label="Закрыть" data-close>×</button></header>
-<div><img loading="lazy" src="img/licence-psd-1.webp?v=268bf278" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 1 / 5"><img loading="lazy" src="img/licence-psd-2.webp?v=a81e2220" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 2 / 5"><img loading="lazy" src="img/licence-psd-3.webp?v=5419ef12" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 3 / 5"><img loading="lazy" src="img/licence-psd-4.webp?v=f98f641b" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 4 / 5"><img loading="lazy" src="img/licence-psd-5.webp?v=ec7101a3" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 5 / 5"></div></dialog>
+<div><img loading="lazy" src="img/licence-psd-1.webp?v=423e510f" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 1 / 5"><img loading="lazy" src="img/licence-psd-2.webp?v=a8dd1a0b" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 2 / 5"><img loading="lazy" src="img/licence-psd-3.webp?v=30b17ef7" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 3 / 5"><img loading="lazy" src="img/licence-psd-4.webp?v=b6b61531" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 4 / 5"><img loading="lazy" src="img/licence-psd-5.webp?v=ad9538c3" width="1240" height="1754" alt="Лицензия на проектирование, II категория, 5 / 5"></div></dialog>
 </body></html>

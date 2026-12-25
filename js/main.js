@@ -16,7 +16,12 @@ document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click',
 
 // Плашка «Лицензия…» открывает окно с документом
 const doc = document.getElementById('doc');
-if (doc) document.querySelector('[data-doc]').addEventListener('click', () => { doc.showModal(); doc.querySelector('div').scrollTop = 0; });
+if (doc) {
+  document.querySelector('[data-doc]').addEventListener('click', () => { doc.showModal(); doc.querySelector('div').scrollTop = 0; });
+  // Страницы лицензии качаем заранее, когда сама страница уже загрузилась: по нажатию они готовы сразу
+  const preload = () => doc.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+  if (document.readyState === 'complete') preload(); else addEventListener('load', preload);
+}
 
 // Текущее направление в ленте всегда на виду
 const tab = document.querySelector('.tabs [aria-current]');
