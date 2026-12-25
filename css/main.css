@@ -92,11 +92,14 @@ body:not(.law) .top { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur
 .wind::before { --fold: 26rem; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .6) 22%, rgba(255, 255, 255, 0) 45%, rgba(6, 110, 165, .34) 72%, rgba(255, 255, 255, 0)) 0 0 / var(--fold) 100%; }
 .wind::after { --fold: 15rem; background: linear-gradient(90deg, rgba(6, 110, 165, 0), rgba(6, 110, 165, .16) 30%, rgba(255, 255, 255, .28) 65%, rgba(255, 255, 255, 0)) 0 0 / var(--fold) 100%; animation-duration: 5.5s; }
 @keyframes wind { from { transform: translateX(0) skewX(-20deg); } to { transform: translateX(var(--fold)) skewX(-20deg); } }
-/* Главная: складки идут по всему фону (рисует main.js), отдельные волны шапки там не нужны */
+/* Главная: полотно флага рисует main.js, за его краями светлое небо */
 .flag { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.home main::before, .home main::after { z-index: -2; }
+.waving { background: linear-gradient(#d9f1f8, #f3fafc 60%, #dceff6); }
+.waving .choose, .waving .foot { text-shadow: 0 0 .5rem rgba(200, 244, 252, .95), 0 0 1.1rem rgba(200, 244, 252, .8); }
+.waving main::before, .waving main::after { opacity: 0; }   /* орнамент нарисован на полотне */
 .home .foot { position: relative; z-index: 1; }
 .waving .wind { display: none; }
+@media (min-width: 761px) { .waving main { padding-inline: 5vw; } .waving .foot { padding-bottom: .8rem; } }
 .top .langs a + a { border-color: rgba(11, 42, 120, .3); }
 .top .btn-line { background: rgba(255, 255, 255, .5); border-color: rgba(11, 42, 120, .35); }
 .top .btn-line:hover { background: #fff; border-color: var(--navy); }
