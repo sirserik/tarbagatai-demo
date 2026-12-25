@@ -1,0 +1,91 @@
+/* «Строительство» (зелёный) и «Проектирование» (бирюзовый) по макетам заказчика. Подключается после law.css и меняет только отличия */
+.works { --edge: #3f7a62; --page: linear-gradient(#0f5a41, #06382a 45%, #03291e); --bar: linear-gradient(90deg, #04241b, #08382a); --menu: #08382a; --round: #0d4433; --hero: linear-gradient(100deg, rgba(3, 38, 28, .82), rgba(10, 68, 49, .82)); --hero-bg: #06382a; --badge: rgba(20, 90, 66, .55); --cta: rgba(28, 92, 70, .45); --foot: #021d15; --soft: #e8f1ec; --lang: #b9cfc5; background: var(--page); }
+.teal { --edge: #4fa9b0; --page: linear-gradient(115deg, #00707b, #00828f 45%, #015a64); --bar: linear-gradient(90deg, #01565f, #027682); --menu: #01616b; --round: #04707b; --hero: linear-gradient(100deg, rgba(1, 81, 88, .78), rgba(0, 136, 148, .74)); --hero-bg: #00828f; --badge: rgba(40, 150, 160, .4); --cta: rgba(70, 150, 150, .35); --foot: #014a53; --soft: #eefafa; --lang: #cfe9ea; }
+.works .top { background: var(--bar); box-shadow: 0 1px 0 rgba(233, 194, 95, .55); }
+.law-brand small { display: block; color: var(--gold); font-size: .75rem; }
+.works .top-menu nav .law-home, .works .law-call { background: var(--round); }
+.works .law-brand { flex: none; }
+.works .top-menu nav { gap: .95rem; }
+.works .top-menu nav .law-home { border-radius: .6rem; }
+.works .langs { gap: .2rem; }
+.works .langs a { border: 1px solid transparent; border-radius: .35rem; color: var(--lang); }
+.works .langs a + a { border-color: transparent; }
+.works .langs a[aria-current] { border-color: var(--gold); color: var(--gold); }
+
+.works .law-hero { min-height: 31.9vw; background: url(../img/blueprint.svg) -3rem 100% / 24rem auto no-repeat var(--hero-bg); isolation: isolate; }
+.works .law-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hero); }
+.works .law-pic { width: 54.6%; }
+.works .law-seal { left: 85%; top: 76.5%; width: 22.5%; }
+.works .law-text { width: calc(50% - 3.5vw); }
+.works .crumbs, .works .law-text > p, .works .law-note { color: var(--soft); }
+.works .law-acts { width: 100%; flex-wrap: nowrap; align-items: flex-start; }
+.works-notes { display: grid; gap: .8rem; justify-items: start; padding-left: 1.4rem; border-left: 1px solid var(--gold); }
+.works .law-note { padding: 0; border: 0; }
+.licence { text-wrap: balance; max-width: 17.5rem; display: flex; align-items: center; gap: .6rem; padding: .45rem .8rem; border: 1px solid var(--edge); border-radius: .6rem; background: var(--badge); font-size: .78rem; line-height: 1.3; color: var(--soft); }
+.licence .ico { width: 1.3rem; height: 1.3rem; color: var(--gold); }
+
+/* Заголовки с ромбом на конце линии */
+.works main > h2 { margin: 2rem 0 1.5rem; }
+.works main > h2::before, .works main > h2::after { height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23e9c25f' stroke-width='1.5'%3E%3Cpath d='m7 1 6 6-6 6-6-6z'/%3E%3C/svg%3E") right center / 14px no-repeat, linear-gradient(90deg, transparent, var(--gold)) left center / calc(100% - 14px) 2px no-repeat; }
+
+.works .services li, .works .services li:hover { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 96' fill='none' stroke='%23f1e4c4'%3E%3Cpath d='M0 78h108M0 86h108M82 0v96M92 0v96M100 0v96M76 8h32M12 78C50 74 78 50 90 14M12 72v20'/%3E%3C/svg%3E") right bottom / 7rem no-repeat #fff; border: 1.5px solid #dcb95c; }
+.works .services li:hover { box-shadow: 0 .6rem 1.5rem rgba(0, 0, 0, .4); }
+.works .services li::before, .works .services li::after { content: none; }
+.works .services h3 button { color: #0b1f3f; }
+.works .services p { color: #33415c; }
+.works .law-ico { background: #fff; border-color: #cfa23c; color: #c1922c; }
+
+.works .steps li { position: relative; color: var(--soft); }
+.works .steps li::before { background: linear-gradient(#f6dc8d, #d9a941); color: #1b2c50; box-shadow: 0 0 1rem rgba(240, 200, 95, .35); }
+.works .steps li:not(:last-child)::after { content: ""; position: absolute; left: 3rem; right: -1rem; top: 1.1875rem; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(233, 194, 95, .25)); }
+
+.works .cta { margin: 2.5rem 0 1rem; background: var(--cta); border: 1px solid var(--edge); position: relative; }
+.works .cta::before { content: ""; position: absolute; left: 25%; right: 25%; top: -1px; height: 2px; background: linear-gradient(90deg, transparent, #f6dc8d, transparent); }
+.works .cta h2 { font-size: 1.5rem; }
+.works .cta p { color: var(--soft); }
+.works .cta .btn { padding: .7rem 1.4rem; }
+.works .cta .btn-line { display: flex; align-items: center; background: none; border-color: var(--gold); color: #fff; }
+.works .cta .btn-line:hover { background: rgba(233, 194, 95, .15); }
+.works-foot { background: var(--foot); border-top: 1px solid var(--edge); color: var(--soft); font-size: .8125rem; }
+.works-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: .8rem; }
+.works-foot .law-brand { border: 0; }
+.works-foot nav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.works-foot nav a:not(:last-child)::after { content: "•"; margin: 0 .5rem; }
+.works-foot a:hover { color: var(--gold); }
+.works-foot p { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .2rem 1.5rem; margin-top: .4rem; }
+.works-foot p a { font-weight: 600; white-space: nowrap; }
+
+/* У «Проектирования» фото почти квадратное, поэтому уже */
+.teal .law-hero { min-height: 36.8vw; }
+.teal .law-pic { width: 44%; }
+.teal .law-seal { left: 81.3%; top: 81.5%; width: 28%; }
+.teal .law-text { width: calc(50% + 3vw); }
+.teal .law-acts { align-items: center; }
+.teal .licence { max-width: 21rem; }
+
+@media (max-width: 1140px) {
+  .works .top-menu { background: var(--menu); }
+  .works .top-menu nav { gap: 0; }
+  .works .law-brand { flex: 0 1 auto; }
+  .works .top-menu nav .law-home { border-radius: 0; background: none; }
+}
+@media (max-width: 1000px) {
+  .works .law-pic, .works .law-text { width: 100%; }
+  .works-foot .wrap { flex-direction: column; align-items: flex-start; }
+  .works-foot nav, .works-foot p { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .law-brand small { display: none; }
+  .works .law-acts { flex-wrap: wrap; }
+  .works-notes { padding: 0; border: 0; }
+  .works main > h2 { gap: .6rem; }
+  .works main > h2::before, .works main > h2::after { min-width: 14px; }
+  .works .steps li:not(:last-child)::after { left: 1.1875rem; right: auto; top: 2.7rem; bottom: -1.2rem; width: 1px; height: auto; }
+  .works .cta-btns, .works .cta .btn { width: 100%; }
+  .works .cta .btn-line { flex: 1; justify-content: center; }
+}
+@media (min-width: 1141px) and (max-width: 1270px) {
+  .works .top .wrap { gap: .6rem; }
+  .works .law-brand { padding-right: .7rem; }
+  .works .top-menu nav { gap: .6rem; font-size: .77rem; }
+}
