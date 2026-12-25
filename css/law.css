@@ -70,7 +70,8 @@
 .law .services li:hover > i { transform: translateX(.25rem); }
 
 /* Горы и подвал */
-.law-mountains { width: 100%; min-height: 7rem; object-fit: cover; object-position: 60% 100%; -webkit-mask: linear-gradient(transparent, #000 17%); mask: linear-gradient(transparent, #000 17%); }
+.law-mountains { aspect-ratio: 2496 / 256; min-height: 7rem; background: url(../img/law-mountains.webp) 60% 100% / cover no-repeat; -webkit-mask: linear-gradient(transparent, #000 17%); mask: linear-gradient(transparent, #000 17%); }
+@media (max-width: 700px) { .law-mountains { background-image: url(../img/law-mountains-1250.webp); } }
 .law .foot { background: #16253f; color: #dbe4f3; }
 .law .foot a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -123,3 +124,17 @@
 }
 @media (max-width: 380px) { :lang(kk) .law-brand, .law-brand:lang(kk) { white-space: normal; } }
 @media (max-width: 350px) { .law-brand { white-space: normal; } }
+
+/* «Контакты» */
+.contacts-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: center; padding: 2.5rem 0 1.5rem; }
+.contacts .contact { color: #fff; }
+.contacts dt { color: #dbe4f3; }
+.contacts dd a:hover { color: var(--gold); }
+.contacts .contact-logo img { filter: drop-shadow(0 .4rem .8rem rgba(5, 15, 40, .5)); }
+.contacts .others { grid-template-columns: repeat(5, 1fr); }
+.contacts .others a { justify-content: space-between; gap: .5rem; padding: 1rem .9rem; border-color: var(--edge); border-radius: 1rem; background: linear-gradient(#3d5b87, #2d4a75); color: #fff; font-size: .95rem; box-shadow: 0 .4rem 1rem rgba(8, 20, 50, .35); }
+.contacts .others a:hover { border-color: var(--gold); background: linear-gradient(#486a9b, #355583); }
+.contacts .others i { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: linear-gradient(#f6dc8d, #d9a941); color: #1b2c50; flex: none; }
+.contacts .law-mountains { margin-top: 2rem; }
+@media (max-width: 1100px) { .contacts .others { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
+@media (max-width: 640px) { .contacts-hero { grid-template-columns: 1fr; padding-top: 1.25rem; } }

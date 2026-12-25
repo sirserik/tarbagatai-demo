@@ -232,3 +232,12 @@ form .gold { padding: 0.8125rem; }
 }
 @media (max-width: 480px) { .acts > * { flex: 1 1 100%; padding: .8rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; } }
+/* Три языка в шапке: на нешироких экранах всё чуть плотнее */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .bar .wrap { gap: .75rem; }
+  .menu { gap: .5rem; }
+  .menu nav { gap: .7rem; }
+  .menu nav a { font-size: .75rem; }
+  .langs > * { padding-inline: .45rem; }
+  .bar .gold { padding-inline: .7rem; font-size: .8rem; }
+}
