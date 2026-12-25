@@ -72,6 +72,12 @@ main section { padding-block: 4rem; scroll-margin-top: 4.5rem; }
 main h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.12; margin-bottom: 0.875rem; }
 main h3 { color: var(--gold2); font-size: 1.1875rem; margin-bottom: 0.375rem; }
 .intro { font-size: 1.0625rem; max-width: 41.25rem; }
+.text { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3.5rem; }
+.text > div > p + p { margin-top: 1rem; }
+.text li { padding: 0.625rem 0; border-top: 1px solid var(--line); }
+.text li:first-child { border-top: 0; padding-top: 0; }
+.text > p { grid-column: 1 / -1; }
+.text b { color: var(--gold2); font-weight: 600; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
 .cols li { border-top: 1px solid var(--line); padding-top: 1rem; }
 .tours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.125rem; margin-top: 2rem; }
@@ -206,7 +212,7 @@ form .gold { padding: 0.8125rem; }
   .strip .wrap { grid-template-columns: 1fr auto; }
   .strip a { display: none; }
   main section { padding-block: 2.9rem; }
-  .cols, .tours, .split, form { grid-template-columns: 1fr; }
+  .text, .cols, .tours, .split, form { grid-template-columns: 1fr; }
   .cols, .split { gap: 1.5rem; }
   .gallery { grid-template-columns: 1fr 1fr; gap: .5rem; }
   .gallery button:nth-child(3) { order: 0; }
