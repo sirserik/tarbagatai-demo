@@ -121,6 +121,12 @@ form .gold { padding: 0.8125rem; }
 .foot nav a { margin: 0; padding: .5rem 0; color: var(--cream); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s; }
 .foot nav a:hover { color: var(--gold2); }
 .foot nav [aria-current] { font-weight: 700; border-color: var(--gold); }
+.foot > span { order: 1; }
+@media (min-width: 1081px) {   /* © слева в одной строке с направлениями, направления по центру */
+  .foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .foot > span { order: 0; white-space: nowrap; }
+  .foot nav { margin: 0; flex-wrap: nowrap; gap: 1.4rem; white-space: nowrap; font-size: .9375rem; }
+}
 
 
 .strip p { font-size: .75rem; }
