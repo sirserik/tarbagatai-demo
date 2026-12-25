@@ -17,3 +17,10 @@ document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click',
 // Текущее направление в ленте всегда на виду
 const tab = document.querySelector('.tabs [aria-current]');
 if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 20;
+
+// Шапка главной прозрачная, пока страница не прокручена
+const bar = document.querySelector('.home .top');
+if (bar) {
+  const mark = () => bar.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', mark, { passive: true }); mark();
+}

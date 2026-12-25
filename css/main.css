@@ -86,6 +86,11 @@ h1, h2, h3, .choose, .card-title b { font-family: Opium, Pragmatica, Inter, sans
 /* Меню */
 .top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
 body:not(.law) .top { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* Главная: шапка прозрачная, фон и лучи идут под ней; подложка появляется при прокрутке */
+.home main { margin-top: -3rem; padding-top: 3.625rem; }
+.home main::before, .home main::after { top: 4rem; }
+.top { transition: background .25s, box-shadow .25s; }
+body.home .top:not(.scrolled) { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .top .langs a + a { border-color: rgba(11, 42, 120, .3); }
 .top .btn-line { background: rgba(255, 255, 255, .5); border-color: rgba(11, 42, 120, .35); }
 .top .btn-line:hover { background: #fff; border-color: var(--navy); }
