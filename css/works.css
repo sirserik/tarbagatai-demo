@@ -2,7 +2,6 @@
 .works { --edge: #3f7a62; --page: linear-gradient(#0f5a41, #06382a 45%, #03291e); --bar: linear-gradient(90deg, #04241b, #08382a); --menu: #08382a; --round: #0d4433; --hero: linear-gradient(100deg, rgba(3, 38, 28, .82), rgba(10, 68, 49, .82)); --hero-bg: #06382a; --badge: rgba(20, 90, 66, .55); --cta: rgba(28, 92, 70, .45); --foot: #021d15; --soft: #e8f1ec; --lang: #b9cfc5; background: var(--page); }
 .teal { --edge: #4fa9b0; --page: linear-gradient(115deg, #00707b, #00828f 45%, #015a64); --bar: linear-gradient(90deg, #01565f, #027682); --menu: #01616b; --round: #04707b; --hero: linear-gradient(100deg, rgba(1, 81, 88, .78), rgba(0, 136, 148, .74)); --hero-bg: #00828f; --badge: rgba(40, 150, 160, .4); --cta: rgba(70, 150, 150, .35); --foot: #014a53; --soft: #eefafa; --lang: #cfe9ea; }
 .works .top { background: var(--bar); box-shadow: 0 1px 0 rgba(233, 194, 95, .55); }
-.law-brand small { display: block; color: var(--gold); font-size: .75rem; }
 .works .top-menu nav .law-home, .works .law-call { background: var(--round); }
 .works .law-brand { flex: none; }
 .works .top-menu nav { gap: .95rem; }
@@ -78,7 +77,6 @@
   .works-foot p { justify-content: flex-start; align-items: center; }
 }
 @media (max-width: 640px) {
-  .law-brand small { display: none; }
   .works .law-acts { flex-wrap: wrap; }
   .works-notes { padding: 0; border: 0; }
   .works main > h2 { gap: .6rem; }

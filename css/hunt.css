@@ -91,7 +91,6 @@ main h3 { color: var(--gold2); font-size: 1.1875rem; margin-bottom: 0.375rem; }
 .steps li::before { content: counter(s); color: var(--gold); font: 600 1.5rem "Source Serif 4", serif; }
 .gallery { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0.875rem; margin-top: 1.5rem; }
 .gallery img { width: 100%; height: 20rem; object-fit: cover; border-radius: 0.5rem; }
-.gallery img:nth-child(3) { order: 4; }
 .about { display: flex; align-items: center; justify-content: space-around; gap: 3rem; }
 .about .intro { max-width: 37.6rem; }
 .map { display: flex; gap: 1rem; align-items: flex-start; margin-top: 1.25rem; padding: .875rem 1rem; max-width: 37.2rem; font-size: .9375rem; background: var(--tint); border: 1px solid var(--line); border-radius: .5rem; }
@@ -110,7 +109,9 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 label { font-size: 0.875rem; }
 input, select, textarea { display: block; width: 100%; margin-top: 0.3125rem; font: inherit; font-size: 1rem; color: var(--cream); background: var(--bg); border: 1px solid rgba(210, 171, 99, .55); border-radius: 0.375rem; padding: 0.625rem 0.75rem; color-scheme: dark; }
 select { -webkit-appearance: none; appearance: none; padding-right: 2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d2ab63' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .7rem center; background-size: 1rem; }
-#request .tel + br + .glass { margin-top: 1.5rem; }
+#request .company { display: inline-block; margin-top: 1.5rem; border-radius: 50%; transition: transform .25s; }
+#request .company:hover { transform: scale(1.05); }
+#request .company img { width: 9.375rem; }
 form .gold { padding: 0.8125rem; }
 .foot a { display: inline-block; padding-block: .4rem; margin-block: -.4rem; text-decoration: underline; text-underline-offset: 3px; }
 .foot { display: flex; flex-wrap: wrap; gap: 0.375rem 1.75rem; padding: 1.5rem 0; border-top: 1px solid var(--line); font-size: 0.8125rem; }
@@ -148,15 +149,12 @@ form .gold { padding: 0.8125rem; }
 .tours article:hover { transform: translateY(-.35rem); border-color: var(--gold); }
 .tours article.chosen { border-color: var(--gold2); box-shadow: 0 0 0 2px var(--gold); }
 .gallery button { display: block; overflow: hidden; border-radius: .5rem; cursor: zoom-in; }
-.gallery button:nth-child(3) { order: 4; }
 .gallery img { border-radius: 0; transition: transform .6s; }
 .gallery button:hover img { transform: scale(1.06); }
 /* Животные: три птицы в первом ряду, четыре зверя во втором, название под фото */
 .gallery.animals { grid-template-columns: repeat(12, 1fr); }
-.animals + .gallery { margin-top: .875rem; }
-.animals button { display: flex; flex-direction: column; grid-column: span 3; order: 0; text-align: left; background: var(--bg); }
+.animals button { display: flex; flex-direction: column; grid-column: span 3; text-align: left; background: var(--bg); }
 .animals button:nth-child(-n + 3) { grid-column: span 4; }
-.gallery.animals button:nth-child(3) { order: 0; }
 .gallery.animals img { height: auto; aspect-ratio: 3 / 2; }
 .animals span { position: relative; flex: 1; width: 100%; padding: .7rem 1rem .85rem; background: var(--bg); color: var(--cream); }
 .animals b { display: block; font-size: 1.125rem; color: var(--gold2); }
@@ -223,16 +221,14 @@ form .gold { padding: 0.8125rem; }
   .text, .tours, .split, form { grid-template-columns: 1fr; }
   .split { gap: 1.5rem; }
   .gallery { grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .gallery button:nth-child(3) { order: 0; }
-  .gallery img { height: 34vw; }
   .gallery.animals { grid-template-columns: 1fr 1fr; }
-  .animals + .gallery { margin-top: .5rem; }
   .animals button, .animals button:nth-child(-n + 3) { grid-column: auto; }
   .animals button:first-child { grid-column: 1 / -1; }
   .animals span { padding: .5rem .7rem .65rem; }
   .animals b { font-size: 1rem; }
   .animals small { font-size: .75rem; }
   .map { padding: 1rem; gap: .875rem; }
+  #request .company img { width: 7rem; }
   .map > img { width: 3rem; height: 3rem; }
   .about { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 }
