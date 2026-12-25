@@ -103,15 +103,15 @@ main h3 { color: var(--gold2); font-size: 1.1875rem; margin-bottom: 0.375rem; }
 .map .steps li:last-child { border-bottom: 0; padding-bottom: 0; }
 .map .get { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .375rem; }
 .map .get .gold .arrow { transform: rotate(90deg); }
-#request .tel { display: inline-flex; gap: 0.625rem; align-items: center; margin-top: 1.375rem; font-size: 1.3125rem; color: var(--gold2); }
+#request .tel { display: flex; width: fit-content; gap: 0.625rem; align-items: center; margin: 1.375rem auto 0; font-size: 1.3125rem; color: var(--gold2); }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .full { grid-column: 1 / -1; }
 label { font-size: 0.875rem; }
 input, select, textarea { display: block; width: 100%; margin-top: 0.3125rem; font: inherit; font-size: 1rem; color: var(--cream); background: var(--bg); border: 1px solid rgba(210, 171, 99, .55); border-radius: 0.375rem; padding: 0.625rem 0.75rem; color-scheme: dark; }
 select { -webkit-appearance: none; appearance: none; padding-right: 2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d2ab63' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .7rem center; background-size: 1rem; }
-#request .company { display: inline-block; margin-top: 1.5rem; border-radius: 50%; transition: transform .25s; }
+#request .company { display: block; width: fit-content; margin: 1.5rem auto 0; border-radius: 50%; transition: transform .25s; }
 #request .company:hover { transform: scale(1.05); }
-#request .company img { width: 9.375rem; }
+#request .company img { display: block; width: 16rem; }
 form .gold { padding: 0.8125rem; }
 .foot a { display: inline-block; padding-block: .4rem; margin-block: -.4rem; text-decoration: underline; text-underline-offset: 3px; }
 .foot { display: flex; flex-wrap: wrap; gap: 0.375rem 1.75rem; padding: 1.5rem 0; border-top: 1px solid var(--line); font-size: 0.8125rem; }
@@ -153,7 +153,7 @@ form .gold { padding: 0.8125rem; }
 .gallery button:hover img { transform: scale(1.06); }
 /* Животные: три птицы в первом ряду, четыре зверя во втором, название под фото */
 .gallery.animals { grid-template-columns: repeat(12, 1fr); }
-.animals button { display: flex; flex-direction: column; grid-column: span 3; text-align: left; background: var(--bg); }
+.animals button { display: flex; flex-direction: column; grid-column: span 3; text-align: center; background: var(--bg); }
 .animals button:nth-child(-n + 3) { grid-column: span 4; }
 .gallery.animals img { height: auto; aspect-ratio: 3 / 2; }
 .animals span { position: relative; flex: 1; width: 100%; padding: .7rem 1rem .85rem; background: var(--bg); color: var(--cream); }
@@ -226,7 +226,7 @@ form .gold { padding: 0.8125rem; }
   .animals span { padding: .5rem .7rem .65rem; }
   .animals b { font-size: 1rem; }
   .map { padding: 1rem; gap: .875rem; }
-  #request .company img { width: 7rem; }
+  #request .company img { width: 11rem; }
   .map > img { width: 3rem; height: 3rem; }
   .about { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 }
