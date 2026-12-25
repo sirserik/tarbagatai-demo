@@ -86,6 +86,12 @@ h1, h2, h3, .choose, .card-title b { font-family: Opium, Pragmatica, Inter, sans
 /* Меню */
 .top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
 body:not(.law) .top { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* Шапка колышется, как флаг: две полосы складок (свет и тень) идут с разной скоростью */
+.wind { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.wind::before, .wind::after { content: ""; position: absolute; inset: -20% -30rem; transform: skewX(-20deg); animation: wind 7s linear infinite; }
+.wind::before { --fold: 26rem; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .6) 22%, rgba(255, 255, 255, 0) 45%, rgba(6, 110, 165, .34) 72%, rgba(255, 255, 255, 0)) 0 0 / var(--fold) 100%; }
+.wind::after { --fold: 15rem; background: linear-gradient(90deg, rgba(6, 110, 165, 0), rgba(6, 110, 165, .16) 30%, rgba(255, 255, 255, .28) 65%, rgba(255, 255, 255, 0)) 0 0 / var(--fold) 100%; animation-duration: 5.5s; }
+@keyframes wind { from { transform: translateX(0) skewX(-20deg); } to { transform: translateX(var(--fold)) skewX(-20deg); } }
 .top .langs a + a { border-color: rgba(11, 42, 120, .3); }
 .top .btn-line { background: rgba(255, 255, 255, .5); border-color: rgba(11, 42, 120, .35); }
 .top .btn-line:hover { background: #fff; border-color: var(--navy); }
