@@ -1,0 +1,55 @@
+/* «Рекламные услуги» по макету заказчика от 26.12. Вместо белого фона — тона из его палитры */
+.ads { --petrol: #2e5668; --deep: #1b3642; --dusty: #7fa1b0; --graphite: #1a262d; --gold: #d4af37; --sand: #e5d3b3; --navy: #10283a; --teal: var(--petrol); --line: #c3d2d9;
+  background: linear-gradient(#8fadba, var(--dusty)) var(--deep);   /* сплошной цвет красит полосу над шапкой на айфоне */
+  color: var(--graphite); font-family: Inter, system-ui, sans-serif; }
+.ads h1, .ads h2, .ads h3 { font-family: inherit; }
+
+.ads .top { background: var(--deep); color: #fff; box-shadow: none; }
+.ads .top .langs a + a { border-color: rgba(255, 255, 255, .3); }
+.ads .top .btn-line { background: none; border-color: var(--gold); color: #fff; }
+.ads .top .btn-line:hover { background: rgba(212, 175, 55, .2); }
+.ads .burger { color: #fff; }
+.ads .tabs { background: var(--petrol); border-color: rgba(255, 255, 255, .14); }
+.ads .tabs a { color: #fff; }
+.ads .tabs a:hover { background: rgba(255, 255, 255, .1); }
+.ads .tabs [aria-current] { background: rgba(255, 255, 255, .14); border-color: var(--gold); }
+
+.inner.ads .hero { padding: 2.1rem 0 2.2rem; color: #fff; background: url(../img/ads-waves.svg) center / cover no-repeat, linear-gradient(100deg, #0d1b2c, #0f3048 38%, #14485e 62%, #20788a); }
+.ads .hero .wrap { grid-template-columns: 1fr 1.09fr; gap: 2.75rem; }
+.ads .crumbs { color: #8fd0dc; margin-bottom: 1rem; }
+.ads .hero h1 { color: #fff; font-size: clamp(1.75rem, 3.5vw, 2.75rem); }
+.ads .hero p { color: #dbe8ee; margin: .9rem 0 1.5rem; }
+.ads .hero .btn { background: rgba(14, 44, 78, .9); border: 2px solid #4fb3c4; border-radius: 2rem; padding: .6rem 1.2rem; color: #fff; font-weight: 600; box-shadow: 0 0 1.1rem rgba(79, 190, 210, .5); }
+.ads .hero .btn:hover { background: #17507a; }
+/* Фото в стеклянной рамке. Печать стоит ровно поверх нарисованной на фото, поэтому её место в процентах от фото */
+.ads-pic { padding: .7rem; border: 1px solid rgba(190, 230, 238, .5); border-radius: 1.25rem; background: rgba(150, 200, 212, .3); box-shadow: 0 1rem 2.2rem rgba(4, 18, 32, .4); }
+.ads-pic > div { position: relative; }
+.ads .hero-img { aspect-ratio: auto; border: 0; border-radius: .7rem; }
+.ads .hero-logo { left: 90.400%; top: 87%; right: auto; bottom: auto; width: 27.500%; transform: translate(-50%, -50%); }
+.ads .hero-logo img { filter: drop-shadow(0 .3rem .6rem rgba(4, 18, 32, .45)); }
+
+.ads .services { gap: 1.1rem; }
+.ads .services li, .ads .services li:hover { display: flex; gap: 1rem; padding: 1.1rem; border: 1px solid #d3dee3; border-radius: .8rem; background: #fff; box-shadow: 0 .3rem .9rem rgba(27, 54, 66, .22); }
+.ads .services li:hover { border-color: var(--gold); }
+.ads .services h3 { line-height: 1.25; }
+.ads .services p { font-size: .94rem; line-height: 1.4; }
+.ads-ico { width: 2.75rem; height: 2.75rem; flex: none; fill: none; stroke: #173a4d; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ads-ico .a { fill: #62aebd; }
+.ads-ico .b { fill: #d5eaf0; }
+.ads-ico .w { fill: #fff; }
+.ads .steps li::before { background: var(--deep); color: var(--sand); }
+.ads .cta { background: var(--petrol); color: #fff; margin-top: 2.875rem; }
+.ads .cta h2 { color: #fff; }
+.ads .cta .btn, .ads .cta .btn:hover { background: linear-gradient(#e3c364, #d4af37); color: var(--graphite); }
+.ads .cta .btn-line { display: flex; align-items: center; background: none; border-color: var(--sand); color: #fff; }
+.ads .others a { background: #f4f6f8; }
+.ads .others a:hover { background: #fff; border-color: var(--gold); }
+.ads .foot { background: var(--deep); color: #dbe8ee; }
+
+@media (max-width: 1100px) { .inner.ads .hero { background: linear-gradient(100deg, #0d1b2c, #0f3048 38%, #14485e 62%, #20788a); } }   /* фигуры фона попадали бы на текст */
+@media (max-width: 760px) {
+  .ads .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .ads .top-menu { background: var(--deep); }
+  .ads .top-menu nav a { border-color: rgba(255, 255, 255, .18); }
+  .ads-pic { padding: .5rem; }
+}

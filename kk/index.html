@@ -21,7 +21,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '12ce924db296' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === 'eafb9a4f213d' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -43,7 +43,7 @@
 <div class="logo"><img srcset="../img/logo-120.webp?v=f487e7a8 120w, ../img/logo-400.webp?v=b0d834fe 400w, ../img/logo-640.webp?v=f089f1e6 640w, ../img/logo.webp?v=33307a50 960w" sizes="(max-width: 760px) 60vw, 420px" fetchpriority="high" src="../img/logo.webp?v=33307a50" width="960" height="960" alt="«ТАРБАҒАТАЙ» ЖШС"></div>
 <p class="choose"><span>Компания қызметінің қажетті бағытын таңдаңыз:</span></p>
 <div class="cards"><a class="card" style="--i:0" href="../kk/reklamnye-uslugi.html">
-<span class="card-pic"><img srcset="../img/ads-480.webp?v=da23af45 480w, ../img/ads.webp?v=9826ade0 1008w" sizes="(max-width: 640px) 26vw, (max-width: 1000px) 50vw, 19vw" src="../img/ads.webp?v=9826ade0" width="880" height="428" alt=""></span>
+<span class="card-pic"><img srcset="../img/ads-480.webp?v=5353e09f 480w, ../img/ads.webp?v=12cb5cbd 880w" sizes="(max-width: 640px) 26vw, (max-width: 1000px) 50vw, 19vw" src="../img/ads.webp?v=12cb5cbd" width="880" height="428" alt=""></span>
 <span class="card-title"><b>Жарнама қызметтері</b></span>
 <span class="btn">Қолдану <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a>
 <a class="card" style="--i:1" href="../kk/stroitelstvo.html">
