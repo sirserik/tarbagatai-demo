@@ -15,16 +15,16 @@
 <meta property="og:image" content="https://tarbagatai.kz/img/ads-studio.webp">
 <link rel="icon" type="image/png" href="img/favicon.png?v=e7b81b8c">
 <link rel="stylesheet" href="css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="css/main.css?v=ad7a54fc">
+<link rel="stylesheet" href="css/main.css?v=a08e3ebe">
 <link rel="preload" as="image" href="img/ads-studio.webp?v=054c4870" fetchpriority="high">
-<link rel="stylesheet" href="css/ads.css?v=595536d5">
+<link rel="stylesheet" href="css/ads.css?v=2e3fed84">
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/common.js?v=b08e1cfe" defer></script>
 <script src="js/main.js?v=243028e8" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === 'c8cab62b0b7a' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '2118066b7785' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -55,7 +55,7 @@
 <div class="cta-btns"><button class="btn" data-ask>Написать в WhatsApp <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a class="btn-line" href="tel:+77011111877">+77011111877</a></div></section>
 <section><h2>Другие направления</h2><div class="others"><a href="stroitelstvo.html"><b>Строительство</b></a><a href="yuridicheskie-uslugi.html"><b>Юридические услуги</b></a><a href="proektirovanie.html"><b>Проектирование</b></a><a href="ohothozyaystvo.html"><b>Охота и туризм</b></a></div></section>
 </main>
-<footer class="foot"><a class="foot-brand" href="index.html"><img loading="lazy" src="img/logo-120.webp?v=f487e7a8" width="120" height="120" alt=""><b>ТОО «ТАРБАҒАТАЙ»</b></a></footer>
+<footer class="foot foot-line"><div class="wrap"><a class="foot-brand" href="index.html"><img loading="lazy" src="img/logo-120.webp?v=f487e7a8" width="120" height="120" alt=""><b>ТОО «ТАРБАҒАТАЙ»</b></a></div></footer>
 <dialog id="ask" aria-labelledby="ask-h"><button class="close" aria-label="Закрыть" data-close>×</button><h2 id="ask-h">Обсудить задачу</h2><p>Откроется WhatsApp с готовым сообщением, останется его отправить.</p>
 <form data-wa="77011111877" data-hello="Здравствуйте! Пишу с сайта tarbagatai.kz."><label>Имя<input name="name" autocomplete="name" required></label>
 <label>Направление<select name="area"><option selected>Рекламные услуги</option><option>Строительство</option><option>Юридические услуги</option><option>Проектирование</option><option>Охота и туризм</option></select></label>

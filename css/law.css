@@ -74,7 +74,7 @@
 .law-mountains { aspect-ratio: 2496 / 256; min-height: 7rem; background: url(../img/law-mountains.webp) 60% 100% / cover no-repeat; -webkit-mask: linear-gradient(transparent, #000 17%); mask: linear-gradient(transparent, #000 17%); }
 @media (max-width: 700px) { .law-mountains { background-image: url(../img/law-mountains-1250.webp); } }
 .law .foot { background: #16253f; color: #dbe4f3; }
-.law .foot a { text-decoration: underline; text-underline-offset: 3px; }
+.law .foot a:not(.foot-brand) { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1140px) {
   .law .top .wrap { gap: .5rem; min-height: 4rem; }
@@ -110,7 +110,7 @@
 }
 @media (max-width: 640px) {
   .law .services { grid-template-columns: minmax(0, 1fr); }
-  .law .foot a { display: inline-block; padding: .4rem .75rem; }
+  .law .foot a:not(.foot-brand) { display: inline-block; padding: .4rem .75rem; }
 }
 /* Самые узкие телефоны, 320 px */
 @media (max-width: 350px) {

@@ -15,17 +15,17 @@
 <meta property="og:image" content="https://tarbagatai.kz/img/build-site.webp">
 <link rel="icon" type="image/png" href="../img/favicon.png?v=e7b81b8c">
 <link rel="stylesheet" href="../css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="../css/main.css?v=ad7a54fc">
+<link rel="stylesheet" href="../css/main.css?v=a08e3ebe">
 <link rel="preload" as="image" href="../img/build-site.webp?v=fa192466" fetchpriority="high">
-<link rel="stylesheet" href="../css/law.css?v=d376073b">
-<link rel="stylesheet" href="../css/works.css?v=8cba37be">
+<link rel="stylesheet" href="../css/law.css?v=b09fbfcc">
+<link rel="stylesheet" href="../css/works.css?v=9f2d4149">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/common.js?v=b08e1cfe" defer></script>
 <script src="../js/main.js?v=243028e8" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === 'c8cab62b0b7a' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '2118066b7785' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -58,9 +58,7 @@
 <h2>Жұмыс қалай жүреді</h2><ol class="steps"><li>Нысанды қарап, сметаны есептейміз</li><li>Мерзім мен шартты келісеміз</li><li>Жұмысты кезең-кезеңімен орындаймыз</li><li>Нысанды құжаттарымен тапсырамыз</li></ol>
 <section class="cta"><div><h2>Тапсырманы талқылау</h2><p>Не істеу керек екенін айтыңыз. Сұрақтарыңызға жауап беріп, неден бастау керегін түсіндіреміз.</p></div>
 <div class="cta-btns"><button class="btn" data-ask>WhatsApp-қа жазу <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a class="btn-line" href="tel:+77011111877">+7 701 111 18 77</a></div></section></main>
-<footer class="works-foot"><div class="wrap"><a class="law-brand" href="index.html"><img loading="lazy" src="../img/logo-120.webp?v=f487e7a8" width="120" height="120" alt=""><span><b>«ТАРБАҒАТАЙ» ЖШС</b></span></a>
-<div><nav><a href="../kk/reklamnye-uslugi.html">Жарнама қызметтері</a><a href="../kk/stroitelstvo.html">Құрылыс</a><a href="../kk/yuridicheskie-uslugi.html">Заң қызметтері</a><a href="../kk/proektirovanie.html">Жобалау</a><a href="../kk/ohothozyaystvo.html">Аңшылық және туризм</a><a href="kontakty.html">Байланыс</a></nav>
-<p><span>© «ТАРБАҒАТАЙ» ЖШС</span><a href="tel:+77011111877">+7 701 111 18 77</a></p></div></div></footer>
+<footer class="foot foot-line"><div class="wrap"><a class="foot-brand" href="index.html"><img loading="lazy" src="../img/logo-120.webp?v=f487e7a8" width="120" height="120" alt=""><b>«ТАРБАҒАТАЙ» ЖШС</b></a></div></footer>
 <dialog id="ask" aria-labelledby="ask-h"><button class="close" aria-label="Жабу" data-close>×</button><h2 id="ask-h">Тапсырманы талқылау</h2><p>Дайын хабарламамен WhatsApp ашылады, тек жіберу қалады.</p>
 <form data-wa="77011111877" data-hello="Сәлеметсіз бе! tarbagatai.kz сайтынан жазып тұрмын."><label>Аты-жөніңіз<input name="name" autocomplete="name" required></label>
 <label>Бағыт<select name="area"><option>Жарнама қызметтері</option><option selected>Құрылыс</option><option>Заң қызметтері</option><option>Жобалау</option><option>Аңшылық және туризм</option></select></label>
