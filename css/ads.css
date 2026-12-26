@@ -45,6 +45,9 @@
 .ads .others a { background: #f4f6f8; }
 .ads .others a:hover { background: #fff; border-color: var(--gold); }
 .ads .foot { background: var(--deep); color: #dbe8ee; }
+.foot-brand { display: flex; align-items: center; gap: .7rem; font-size: 1rem; color: #fff; }   /* логотип с названием, как в «Строительстве»: просьба заказчика 26.12 */
+.foot-brand img { width: 3.1rem; height: auto; }
+.foot-brand:hover { color: var(--gold); }
 
 @media (max-width: 1100px) { .inner.ads .hero { background: linear-gradient(100deg, #0d1b2c, #0f3048 38%, #14485e 62%, #20788a); } }   /* фигуры фона попадали бы на текст */
 @media (max-width: 760px) {
