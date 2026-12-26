@@ -169,7 +169,7 @@ form .gold { padding: 0.8125rem; }
 .animals button:nth-child(-n + 3) { grid-column: span 4; }
 .gallery.animals img { height: auto; aspect-ratio: 3 / 2; }
 .animals span { position: relative; flex: 1; width: 100%; padding: .7rem 1rem .85rem; background: var(--bg); color: var(--cream); }
-.animals b { display: block; font-size: 1.125rem; color: var(--gold2); }
+.animals b { display: block; font-size: 1.125rem; font-weight: 400; color: var(--gold2); }
 .view { margin: auto; border: 0; background: none; color: var(--cream); width: min(75rem, 94vw); max-height: 94vh; overflow: visible; }
 .view::backdrop { background: rgba(12, 9, 6, .92); }
 .view img { width: 100%; max-height: 80vh; object-fit: contain; }

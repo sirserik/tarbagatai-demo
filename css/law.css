@@ -24,12 +24,12 @@
 .law .burger { color: #fff; }
 
 /* Первый экран. Фото прижато к правому краю окна, высота считается от его ширины */
-.law-hero { position: relative; min-height: 29.2vw; display: flex; align-items: center; }
-.law-pic { position: absolute; right: 0; top: 0; width: 60.7%; }
+.law-hero { position: relative; min-height: 23.4vw; display: flex; align-items: center; }
+.law-pic { position: absolute; right: 0; top: 0; width: 48.6%; } /* на 20% меньше макета: просьба заказчика 26.12 */
 .law-photo { display: block; width: 100%; height: auto; overflow: visible; }
 .law-seal { position: absolute; left: 87.4%; top: 69.7%; width: 25%; transform: translate(-50%, -50%); }
 .law-seal img { filter: drop-shadow(0 .4rem .8rem rgba(5, 15, 40, .5)); }
-.law-text { position: relative; width: calc(50% - 10.5vw); padding: 1.5rem 0; } /* до золотой дуги */
+.law-text { position: relative; width: calc(50% + 1vw); padding: 1.5rem 0; } /* до золотой дуги */
 .law .crumbs { color: #dfe7f5; margin-bottom: .75rem; }
 .law .crumbs a { color: var(--gold); }
 .law h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.05; overflow-wrap: break-word; }
@@ -88,7 +88,7 @@
 }
 @media (max-width: 1000px) {
   .law-hero { display: block; }
-  .law-pic { position: relative; width: 100%; overflow: hidden; }
+  .law-pic { position: relative; width: 80%; margin-left: auto; overflow: hidden; }
   .law-acts { width: 100%; }
   .law-text { width: 100%; padding: .5rem 0 1.5rem; }
 }
