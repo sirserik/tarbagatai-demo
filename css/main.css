@@ -92,7 +92,7 @@ ul, ol { list-style: none; }
 
 
 h1, h2, h3, .choose, .card-title b { font-family: Opium, Pragmatica, Inter, sans-serif; }
-.choose { font-weight: 700; font-size: 1.3rem; letter-spacing: .02em; }
+.choose { font-weight: 500; font-size: 1.3rem; letter-spacing: .02em; }
 
 /* Меню */
 .top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
