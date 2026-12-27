@@ -30,12 +30,12 @@ ul, ol { list-style: none; }
 
 /* Главная */
 /* Фон главной — купленное фото Алматы (iStock 2210816575) целиком, во всю ширину; файл готовит src/pano.py (над фото продолжено небо).
-   .pano — просвет между логотипом и надписью, от его низа фото и отмеряется: --up — какая доля высоты фото выше надписи.
-   Просвет и размер логотипа подобраны так, чтобы логотип висел в небе и не закрывал ни горы, ни телебашню: вершины начинаются на 27% высоты фото, --gap ≥ (--up − .27) × 33.3vw */
-.home { --up: .52; --gap: 8.8vw; background: #76b8ec; }
-.pano { position: relative; width: 100vw; height: var(--gap); flex: none; z-index: -2; }
-.pano::before { content: ""; position: absolute; left: 0; bottom: calc((var(--up) - 1) * 33.3125vw); width: 100%; aspect-ratio: 1600 / 833; background: linear-gradient(transparent 94%, #d8eefa), url(../img/home-almaty.webp?v=2) 0 0 / 100% 100%; }
-.pano::after { content: ""; position: absolute; left: 0; top: calc(100% + (1 - var(--up)) * 33.3125vw - 1px); width: 100%; height: 300vh; background: #d8eefa; }
+   .pano — просвет между логотипом и надписью. Фото отмеряется от логотипа: вершины (27% высоты фото) начинаются на 1.2vw ниже него,
+   поэтому логотип не закрывает ни горы, ни телебашню. Просвет растёт на высоких экранах, пока фото не видно целиком */
+.home { --gap: 8.8vw; background: #76b8ec; }
+.pano { position: relative; width: 100vw; flex: 1 0 var(--gap); min-height: var(--gap); max-height: 25.5vw; z-index: -2; }
+.pano::before { content: ""; position: absolute; left: 0; top: -26.55vw; width: 100%; aspect-ratio: 1600 / 833; background: linear-gradient(transparent 94%, #d8eefa), url(../img/home-almaty.webp?v=2) 0 0 / 100% 100%; }
+.pano::after { content: ""; position: absolute; left: 0; top: calc(25.5vw - 1px); width: 100%; height: 300vh; background: #d8eefa; }
 .home .cards { margin-bottom: 1rem; }
 .home .choose span { background: rgba(255, 255, 255, .84); border-radius: 2rem; padding: .3rem 1.5rem; }
 .home .foot { background: #f1f7fc; }
@@ -43,7 +43,7 @@ ul, ol { list-style: none; }
 .home main::before, .home main::after { content: ""; position: absolute; z-index: -1; top: 1rem; bottom: 0; width: 2.3vw; background: url(../img/ornament.svg?v=3) top / 100% auto no-repeat; opacity: .9; }
 .home main::before { left: .6vw; }
 .home main::after { right: .6vw; }
-.logo { width: clamp(8rem, 100svh - 25.7rem - var(--gap), 16vw); margin: auto 0; position: relative; }
+.logo { width: clamp(8rem, 100svh - 25.7rem - var(--gap), 16vw); flex: none; margin-top: -.125rem; position: relative; }
 .logo::before { content: ""; position: absolute; inset: -55%; z-index: -1; background: repeating-conic-gradient(from 4deg, rgba(255, 255, 255, .3) 0 4deg, transparent 9deg 17deg, rgba(255, 255, 255, .16) 20deg 22deg, transparent 27deg 36deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
 .logo img { filter: drop-shadow(0 0.375rem 1rem rgba(11, 42, 120, .28)); }
 .choose { display: flex; align-items: center; gap: 1.75rem; width: min(70.3125rem, 86%); margin: 0.625rem 0; font-size: 1.125rem; text-align: center; color: var(--navy); }
@@ -154,7 +154,7 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
 
 /* Планшет */
 @media (max-width: 1000px) {
-  .home { --up: .9; --gap: 25vw; }
+  .home { --gap: 25vw; }
   .home main { padding-inline: 1.25rem; }
   .home main::before, .home main::after { display: none; }
   .logo { width: 29vw; }
@@ -208,8 +208,15 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
   .langs a { padding-inline: .35rem; }
 }
 /* Телефон боком: логотип и пять карточек на одном экране */
+/* Невысокое или широкое окно: карточки чуть ниже ростом, чтобы было видно город */
+@media (max-height: 800px) and (min-width: 1001px), (min-aspect-ratio: 7/4) and (min-width: 1001px) {
+  .card img { aspect-ratio: 2.6; }
+  .card { padding-bottom: .75rem; }
+  .card-title { min-height: 2.75rem; padding-block: .25rem; }
+  .home .cards { margin-bottom: .625rem; }
+}
 @media (max-height: 520px) and (min-width: 641px) {
-  .home { --up: .55; --gap: 10.5vw; }
+  .home { --gap: 10.5vw; }
   .logo { width: 28vh; }
   .choose { margin: .3rem 0; font-size: 1rem; }
   .cards { grid-template-columns: repeat(5, 1fr); gap: .5rem; }
