@@ -29,16 +29,20 @@ ul, ol { list-style: none; }
 .btn:hover .arrow, .card:hover .arrow { transform: translateX(0.25rem); }
 
 /* Главная */
-.home { background: radial-gradient(circle at 50% 30%, #f7e9a4 0, #d6dfa9 13%, #86cdbd 27%, transparent 46%), var(--teal); }
+/* Фон главной — купленное фото Алматы (iStock 2210816575) в своих цветах, без дымки. --w — ширина фото, высота втрое меньше;
+   телебашня стоит на 40,1% ширины, сдвиг держит её справа от логотипа. Светлая подложка только под надписью и подвалом */
+.home { --w: max(185vw, 300svh); --x: min(0px, 78vw - .401 * var(--w)); background: linear-gradient(transparent calc(var(--w) / 3 - 9rem), #d8eefa calc(var(--w) / 3 - 1px)), url(../img/home-almaty.webp?v=1) var(--x) 0 / var(--w) auto no-repeat, #d8eefa; }
+.home .choose span { background: rgba(255, 255, 255, .84); border-radius: 2rem; padding: .3rem 1.5rem; }
+.home .foot { background: rgba(255, 255, 255, .84); }
 .home main { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.625rem max(3.4vw, 1rem) 0; isolation: isolate; overflow: hidden; }
 .home main::before, .home main::after { content: ""; position: absolute; z-index: -1; top: 1rem; bottom: 0; width: 2.3vw; background: url(../img/ornament.svg?v=3) top / 100% auto no-repeat; opacity: .9; }
 .home main::before { left: .6vw; }
 .home main::after { right: .6vw; }
 .logo { width: clamp(15.625rem, 100svh - 24rem, 32.5rem); position: relative; }
-.logo::before { content: ""; position: absolute; inset: -55%; z-index: -1; background: repeating-conic-gradient(from 4deg, rgba(255, 244, 190, .42) 0 4deg, transparent 9deg 17deg, rgba(255, 244, 190, .25) 20deg 22deg, transparent 27deg 36deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
+.logo::before { content: ""; position: absolute; inset: -55%; z-index: -1; background: repeating-conic-gradient(from 4deg, rgba(255, 255, 255, .3) 0 4deg, transparent 9deg 17deg, rgba(255, 255, 255, .16) 20deg 22deg, transparent 27deg 36deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
 .logo img { filter: drop-shadow(0 0.375rem 1rem rgba(11, 42, 120, .28)); }
 .choose { display: flex; align-items: center; gap: 1.75rem; width: min(70.3125rem, 86%); margin: 0.625rem 0; font-size: 1.125rem; text-align: center; color: var(--navy); }
-.choose::before, .choose::after { content: ""; flex: 1; height: 2px; background: rgba(255, 255, 255, .75); }
+.choose::before, .choose::after { content: ""; flex: 1; height: 2px; background: rgba(255, 255, 255, .85); }
 .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; width: min(90rem, 100%); }
 .card { display: flex; flex-direction: column; background: #fff; border: 2px solid #fff; border-radius: 0.875rem; overflow: hidden; padding-bottom: 0.875rem; box-shadow: 0 0.25rem 0.875rem rgba(5, 60, 100, .18); transition: transform .2s, box-shadow .2s; }
 .card:hover { transform: translateY(-0.3125rem); box-shadow: 0 0.75rem 1.625rem rgba(5, 60, 100, .3); }
@@ -48,6 +52,8 @@ ul, ol { list-style: none; }
 .card .btn { align-self: center; }
 .card .btn, .card:hover .btn { background: linear-gradient(#e3c07b, #bd9048); color: #2a1f10; }
 .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0; padding: 0.625rem 1.25rem; font-size: 0.8125rem; color: var(--navy); }
+.foot .enter { display: inline-block; padding: .4rem; margin: -.4rem; color: inherit; opacity: .8; }
+.foot .enter:hover { opacity: 1; text-decoration: underline; }
 .foot span + span::before { content: "•"; margin: 0 0.5625rem; }
 
 /* Внутренние страницы */
@@ -81,7 +87,7 @@ ul, ol { list-style: none; }
 
 
 h1, h2, h3, .choose, .card-title b { font-family: Opium, Pragmatica, Inter, sans-serif; }
-.choose { font-weight: 500; font-size: 1.3rem; letter-spacing: .02em; }
+.choose { font-weight: 700; font-size: 1.3rem; letter-spacing: .02em; }
 
 /* Меню */
 .top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
@@ -165,6 +171,9 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
   .top-menu .tel { font-size: 1.1rem; padding: .5rem 0; }
   .top-menu .btn-line { text-align: center; padding: .7rem; }
   .langs a { padding: .6rem .5rem; }
+  .home { --w: 186svh; --x: calc(90vw - .401 * var(--w)); }
+  .home .choose { font-size: clamp(1rem, 4.9vw, 1.25rem); line-height: 1.35; justify-content: center; }
+  .home .choose span { border-radius: 1rem; padding: .4rem .6rem; }
   .logo { width: min(19rem, 60vw); }
   .choose { width: 100%; }
   .choose::before, .choose::after { display: none; }
@@ -212,3 +221,4 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
 .foot-brand { display: flex; align-items: center; gap: .7rem; font-size: 1rem; color: #fff; }
 .foot-brand img { width: 3.1rem; height: auto; }
 .foot-line a:hover { color: var(--gold); }
+.keep { display: block; font-size: .8125rem; opacity: .75; }

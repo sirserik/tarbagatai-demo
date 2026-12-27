@@ -49,6 +49,7 @@ const hello = request.dataset.hello;
 const cards = [...document.querySelectorAll('.tours article')];
 cards.forEach(c => c.addEventListener('click', () => {
   cards.forEach(x => x.classList.toggle('chosen', x === c));
+  request.dataset.tour = c.querySelector('[data-tour]').dataset.tour;
   request.dataset.hello = `${hello}\n${request.dataset.tourLabel}: ${c.querySelector('[data-tour]').dataset.tour}`;
 }));
 

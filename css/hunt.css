@@ -260,3 +260,4 @@ form .gold { padding: 0.8125rem; }
   .bar .gold { padding-inline: .7rem; font-size: .8rem; }
 }
 @media (max-width: 340px) { .brand { gap: .35rem; } .brand img { width: 3.1rem; } .brand small { font-size: .56rem; } }
+.keep { font-size: .8125rem; opacity: .75; }

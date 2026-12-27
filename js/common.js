@@ -32,10 +32,25 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e =
 // Заявка: собираем поля в текст и открываем WhatsApp
 document.querySelectorAll('form[data-wa]').forEach(form => form.addEventListener('submit', e => {
   e.preventDefault();
-  const lines = [form.dataset.hello];
+  const lines = [form.dataset.hello], fields = {};
   for (const label of form.querySelectorAll('label')) {
     const field = label.querySelector('input, select, textarea');
-    if (field.value.trim()) lines.push(`${label.firstChild.textContent.trim()}: ${field.value.trim()}`);
+    if (!field.value.trim()) continue;
+    fields[field.name] = field.value.trim();
+    lines.push(`${label.firstChild.textContent.trim()}: ${field.value.trim()}`);
   }
+  send('/api/request', { page, lang: document.documentElement.lang, tour: form.dataset.tour ?? '', ...fields });
   location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
 }));
+
+// Посещения и заявки для админки. Работает только на своём сервере: на демо и в файлах с диска адреса /api нет
+const ours = /^https?:$/.test(location.protocol) && !location.hostname.endsWith('github.io');
+const page = (location.pathname.replace(/(index)?\.html$/, '') || '/').slice(0, 120);
+const send = (url, data) => ours && navigator.sendBeacon?.(url, new Blob([JSON.stringify(data)], { type: 'application/json' }));
+const hit = type => send('/api/hit', { type, page, lang: document.documentElement.lang, from: document.referrer.slice(0, 300) });
+hit('view');
+document.addEventListener('click', e => {
+  const href = e.target.closest('a')?.getAttribute('href') ?? '';
+  if (href.startsWith('tel:')) hit('call');
+  if (href.endsWith('.kmz')) hit('map');
+});
