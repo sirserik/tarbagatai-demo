@@ -31,18 +31,19 @@ ul, ol { list-style: none; }
 /* Главная */
 /* Фон главной — купленное фото Алматы (iStock 2210816575) целиком, во всю ширину; файл готовит src/pano.py (над фото продолжено небо).
    .pano — просвет между логотипом и надписью, от его низа фото и отмеряется: --up — какая доля высоты фото выше надписи.
-   Просвет и размер логотипа подобраны так, чтобы логотип не закрывал телебашню */
-.home { --up: .62; --gap: 9vw; background: #76b8ec; }
+   Просвет и размер логотипа подобраны так, чтобы логотип висел в небе и не закрывал ни горы, ни телебашню: вершины начинаются на 27% высоты фото, --gap ≥ (--up − .27) × 33.3vw */
+.home { --up: .62; --gap: 12.6vw; background: #76b8ec; }
 .pano { position: relative; width: 100vw; height: var(--gap); flex: none; z-index: -2; }
 .pano::before { content: ""; position: absolute; left: 0; bottom: calc((var(--up) - 1) * 33.3125vw); width: 100%; aspect-ratio: 1600 / 833; background: linear-gradient(transparent 94%, #d8eefa), url(../img/home-almaty.webp?v=2) 0 0 / 100% 100%; }
 .pano::after { content: ""; position: absolute; left: 0; top: calc(100% + (1 - var(--up)) * 33.3125vw - 1px); width: 100%; height: 300vh; background: #d8eefa; }
+.home .cards { margin-bottom: 1rem; }
 .home .choose span { background: rgba(255, 255, 255, .84); border-radius: 2rem; padding: .3rem 1.5rem; }
 .home .foot { background: #f1f7fc; }
 .home main { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.625rem max(3.4vw, 1rem) 0; isolation: isolate; overflow: hidden; }
 .home main::before, .home main::after { content: ""; position: absolute; z-index: -1; top: 1rem; bottom: 0; width: 2.3vw; background: url(../img/ornament.svg?v=3) top / 100% auto no-repeat; opacity: .9; }
 .home main::before { left: .6vw; }
 .home main::after { right: .6vw; }
-.logo { width: calc(.8 * clamp(10.5rem, 100svh - 24.5rem - var(--gap), 19vw)); position: relative; }
+.logo { width: clamp(8rem, 100svh - 25.5rem - var(--gap), 12vw); margin: .5rem 0 auto; position: relative; }
 .logo::before { content: ""; position: absolute; inset: -55%; z-index: -1; background: repeating-conic-gradient(from 4deg, rgba(255, 255, 255, .3) 0 4deg, transparent 9deg 17deg, rgba(255, 255, 255, .16) 20deg 22deg, transparent 27deg 36deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
 .logo img { filter: drop-shadow(0 0.375rem 1rem rgba(11, 42, 120, .28)); }
 .choose { display: flex; align-items: center; gap: 1.75rem; width: min(70.3125rem, 86%); margin: 0.625rem 0; font-size: 1.125rem; text-align: center; color: var(--navy); }
@@ -208,7 +209,7 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
 }
 /* Телефон боком: логотип и пять карточек на одном экране */
 @media (max-height: 520px) and (min-width: 641px) {
-  .home { --up: .55; --gap: 8vw; }
+  .home { --up: .55; --gap: 10.5vw; }
   .logo { width: 24vh; }
   .choose { margin: .3rem 0; font-size: 1rem; }
   .cards { grid-template-columns: repeat(5, 1fr); gap: .5rem; }
