@@ -25,7 +25,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '2118066b7785' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '72526b6f8b78' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -57,7 +57,7 @@
 <h2>Жұмыс қалай жүреді</h2><ol class="steps"><li>Учаскені, техникалық тапсырманы және бастапқы деректерді зерттейміз</li><li>Нобай мен жобалау мерзімін келісеміз</li><li>Сызбалар мен сметаларды әзірлейміз</li><li>Дайын жобаны құрылыс пен сараптамаға тапсырамыз</li></ol>
 <section class="cta"><div><h2>Тапсырманы талқылау</h2><p>Не істеу керек екенін айтыңыз. Сұрақтарыңызға жауап беріп, неден бастау керегін түсіндіреміз.</p></div>
 <div class="cta-btns"><button class="btn" data-ask>WhatsApp-қа жазу <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a class="btn-line" href="tel:+77011111877">+7 701 111 18 77</a></div></section></main>
-<footer class="foot foot-line"><div class="wrap"><a class="foot-brand" href="index.html"><img loading="lazy" src="../img/logo-120.webp?v=f487e7a8" width="120" height="120" alt=""><b>«ТАРБАҒАТАЙ» ЖШС</b></a></div></footer>
+<footer class="foot foot-line"><div class="wrap"><a class="foot-brand" href="index.html"><img loading="lazy" src="../img/logo-120.webp?v=f487e7a8" width="120" height="120" alt="">«ТАРБАҒАТАЙ» ЖШС</a></div></footer>
 <dialog id="ask" aria-labelledby="ask-h"><button class="close" aria-label="Жабу" data-close>×</button><h2 id="ask-h">Тапсырманы талқылау</h2><p>Дайын хабарламамен WhatsApp ашылады, тек жіберу қалады.</p>
 <form data-wa="77011111877" data-hello="Сәлеметсіз бе! tarbagatai.kz сайтынан жазып тұрмын."><label>Аты-жөніңіз<input name="name" autocomplete="name" required></label>
 <label>Бағыт<select name="area"><option>Жарнама қызметтері</option><option>Құрылыс</option><option>Заң қызметтері</option><option selected>Жобалау</option><option>Аңшылық және туризм</option></select></label>

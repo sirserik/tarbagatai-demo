@@ -25,7 +25,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '2118066b7785' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '72526b6f8b78' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -57,7 +57,7 @@
 <h2>Как строится работа</h2><ol class="steps"><li>Изучаем участок, ТЗ и исходные данные</li><li>Согласуем эскиз и сроки проектирования</li><li>Разрабатываем чертежи и сметы</li><li>Передаём готовый проект для стройки и экспертизы</li></ol>
 <section class="cta"><div><h2>Обсудить задачу</h2><p>Расскажите, что нужно сделать. Ответим на вопросы и подскажем, с чего начать.</p></div>
 <div class="cta-btns"><button class="btn" data-ask>Написать в WhatsApp <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a class="btn-line" href="tel:+77011111877">+7 701 111 18 77</a></div></section></main>
-<footer class="foot foot-line"><div class="wrap"><a class="foot-brand" href="index.html"><img loading="lazy" src="img/logo-120.webp?v=f487e7a8" width="120" height="120" alt=""><b>ТОО «ТАРБАҒАТАЙ»</b></a></div></footer>
+<footer class="foot foot-line"><div class="wrap"><a class="foot-brand" href="index.html"><img loading="lazy" src="img/logo-120.webp?v=f487e7a8" width="120" height="120" alt="">ТОО «ТАРБАҒАТАЙ»</a></div></footer>
 <dialog id="ask" aria-labelledby="ask-h"><button class="close" aria-label="Закрыть" data-close>×</button><h2 id="ask-h">Обсудить задачу</h2><p>Откроется WhatsApp с готовым сообщением, останется его отправить.</p>
 <form data-wa="77011111877" data-hello="Здравствуйте! Пишу с сайта tarbagatai.kz."><label>Имя<input name="name" autocomplete="name" required></label>
 <label>Направление<select name="area"><option>Рекламные услуги</option><option>Строительство</option><option>Юридические услуги</option><option selected>Проектирование</option><option>Охота и туризм</option></select></label>
