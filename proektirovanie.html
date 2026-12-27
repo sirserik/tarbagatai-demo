@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://tarbagatai.kz/img/design-studio.webp">
 <link rel="icon" type="image/png" href="img/favicon.png?v=e7b81b8c">
 <link rel="stylesheet" href="css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="css/main.css?v=aac3d3cd">
+<link rel="stylesheet" href="css/main.css?v=ecf83b93">
 <link rel="preload" as="image" href="img/design-studio.webp?v=2fb11df7" fetchpriority="high">
 <link rel="stylesheet" href="css/law.css?v=b09fbfcc">
 <link rel="stylesheet" href="css/works.css?v=9f2d4149">
@@ -25,7 +25,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === 'c11e1752cbad' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === 'fcddcf3759f1' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();

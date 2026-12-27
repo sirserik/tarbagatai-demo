@@ -14,14 +14,14 @@
 <meta property="og:image" content="https://tarbagatai.kz/img/logo.png">
 <link rel="icon" type="image/png" href="../img/favicon.png?v=e7b81b8c">
 <link rel="stylesheet" href="../css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="../css/main.css?v=aac3d3cd">
+<link rel="stylesheet" href="../css/main.css?v=ecf83b93">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/common.js?v=0745a4ae" defer></script>
 <script src="../js/main.js?v=243028e8" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === 'c11e1752cbad' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === 'fcddcf3759f1' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -40,7 +40,7 @@
 </div></header>
 <main>
 <h1 class="sr">TARBAGATAI LLP</h1>
-<div class="logo"><img srcset="../img/logo-120.webp?v=f487e7a8 120w, ../img/logo-400.webp?v=b0d834fe 400w, ../img/logo-640.webp?v=f089f1e6 640w, ../img/logo.webp?v=33307a50 960w" sizes="(max-width: 760px) 34vw, (max-width: 1000px) 24vw, 13vw" fetchpriority="high" src="../img/logo.webp?v=33307a50" width="960" height="960" alt="TARBAGATAI LLP"></div>
+<div class="logo"><img srcset="../img/logo-120.webp?v=f487e7a8 120w, ../img/logo-400.webp?v=b0d834fe 400w, ../img/logo-640.webp?v=f089f1e6 640w, ../img/logo.webp?v=33307a50 960w" sizes="(max-width: 760px) 37vw, (max-width: 1000px) 26vw, 14vw" fetchpriority="high" src="../img/logo.webp?v=33307a50" width="960" height="960" alt="TARBAGATAI LLP"></div>
 <div class="pano"></div>
 <p class="choose"><span>Choose the area of our business you are interested in:</span></p>
 <div class="cards"><a class="card" style="--i:0" href="../en/reklamnye-uslugi">
