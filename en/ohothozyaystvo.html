@@ -14,14 +14,14 @@
 <meta property="og:image" content="https://tarbagatai.kz/img/hunt-hero.webp">
 <link rel="icon" type="image/png" href="../img/favicon.png?v=e7b81b8c">
 <link rel="stylesheet" href="../css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="../css/hunt.css?v=0ebc7a86">
+<link rel="stylesheet" href="../css/hunt.css?v=b4ab01ce">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/common.js?v=b08e1cfe" defer></script>
 <script src="../js/hunt.js?v=6d13fead" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '72526b6f8b78' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === 'c3bf567b619a' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -32,9 +32,9 @@
 <body>
 <div class="screen">
 <header class="bar"><div class="wrap">
-<a class="brand" href="#top"><img src="../img/kazhymukan-small.webp?v=42d628ec" width="200" height="191" alt=""><span><b>ҚАЖЫМҰҚАН</b><small>HUNTING ESTATE <i>|</i> KAZAKHSTAN</small></span></a>
+<a class="brand" href="index.html"><img src="../img/kazhymukan-small.webp?v=42d628ec" width="200" height="191" alt=""><span><b>ҚАЖЫМҰҚАН</b><small>HUNTING ESTATE <i>|</i> KAZAKHSTAN</small></span></a>
 <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
-<div class="menu" id="menu"><nav><a href="#hunt">The hunt</a><a href="#packages">Packages</a><a href="#firearms">Firearms & legal</a><a href="#gallery">Gallery</a><a href="#about">About us</a></nav>
+<div class="menu" id="menu"><nav><a class="home" href="index.html" aria-label="Home" title="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500 12 4l9 5.500M5 9.500V20m14-10.500V20M3 20h18M9 20v-5h6v5M9 11.500h1.500m3 0H15"/></svg><span>Home</span></a><a href="#hunt">The hunt</a><a href="#packages">Packages</a><a href="#firearms">Firearms & legal</a><a href="#gallery">Gallery</a><a href="#about">About us</a></nav>
 <div class="langs"><a href="../kk/ohothozyaystvo.html" lang="kk">Қаз</a><a href="../ohothozyaystvo.html" lang="ru">Рус</a><b>Eng</b></div>
 <a class="gold" href="#request">Book now <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div></header>
