@@ -18,7 +18,7 @@ a { color: inherit; text-decoration: none; }
 .ticker::before { top: 0; }
 .ticker::after { bottom: 0; }
 .run { display: flex; width: max-content; animation: run var(--t, 45s) linear infinite; }
-.ticker:hover .run { animation-play-state: paused; }
+@media (hover: hover) { .ticker:hover .run { animation-play-state: paused; } }
 .run p { display: flex; align-items: center; white-space: nowrap; text-transform: uppercase; color: #ecca8c; font-size: .9375rem; }
 .star { width: .8rem; height: .8rem; margin: 0 .8rem; fill: #f0cf8e; flex: none; }
 @keyframes run { to { transform: translateX(-50%); } }
@@ -30,7 +30,7 @@ a { color: inherit; text-decoration: none; }
 .tel { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
 .tel .ico { color: var(--gold); }
 .tel:hover { color: #ecca8c; }
-.gold { display: flex; align-items: center; gap: .5rem; padding: .28rem .32rem .28rem .9rem; border-radius: 2rem; font-size: .875rem; background: linear-gradient(#f6dc8d, #d9a941); color: #1b2c50; white-space: nowrap; box-shadow: 0 0 1rem rgba(240, 200, 95, .3); transition: filter .2s; }
+.gold { display: flex; align-items: center; gap: .5rem; padding: .28rem .32rem .28rem .9rem; border-radius: 2rem; font-size: .875rem; border: 1px solid #d9b271; background: linear-gradient(#d0a561, #a87d3e); color: #fff; white-space: nowrap; transition: filter .2s; }
 .gold b { display: none; font-weight: 400; }               /* на телефоне вместо полной надписи */
 .gold i { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border: 1.5px solid; border-radius: 50%; }
 .gold .arrow { width: 1.1em; height: 1.1em; }
@@ -121,4 +121,5 @@ main { flex: 1; position: relative; display: flex; flex-direction: column; justi
   .card b { font-size: clamp(.55rem, 1.32vw, .8rem); margin: .4rem 0; }
   .card span { font-size: .85rem; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Строка едет и при «Уменьшении движения»: у заказчика на айфоне оно включено, а стоящую строку не прочитать целиком */
+@media (prefers-reduced-motion: reduce) { :not(.run), ::before, ::after { animation: none !important; transition: none !important; } }
