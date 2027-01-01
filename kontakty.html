@@ -24,7 +24,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '1637b4fab595' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === 'd263cf2e548a' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -49,6 +49,7 @@
 <footer class="foot"><span>© ТОО «ТАРБАҒАТАЙ»</span><span><a class="enter" href="https://tarbagatai.kz/admin" rel="nofollow">Вход</a></span></footer>
 <dialog id="ask" aria-labelledby="ask-h"><button class="close" aria-label="Закрыть" data-close>×</button><h2 id="ask-h">Обсудить задачу</h2><p>Откроется WhatsApp с готовым сообщением, останется его отправить.</p>
 <form data-wa="77011111877" data-hello="Здравствуйте! Пишу с сайта tarbagatai.kz."><label>Имя<input name="name" autocomplete="name" required></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="(?:[^0-9]*[0-9]){10,15}[^0-9]*" title="Номер целиком, с кодом: +7 701 000 00 00" placeholder="+7 …" required></label>
 <label>Направление<select name="area"><option>Рекламные услуги</option><option>Строительство</option><option>Юридические услуги</option><option>Проектирование</option><option>Охота и туризм</option></select></label>
 <label>Что нужно сделать<textarea name="msg" rows="4"></textarea></label><button class="btn">Написать в WhatsApp <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><small class="keep">Заявка сохранится у нас, чтобы мы её не потеряли.</small></form></dialog>
 </body></html>
