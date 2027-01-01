@@ -74,12 +74,11 @@ document.querySelectorAll('form[data-wa]').forEach(form => form.addEventListener
   location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
 }));
 
-// Посещения и заявки для админки. Работает только на своём сервере: на демо и в файлах с диска адреса /api нет
+// Звонки, карта и заявки для админки; само посещение считает скрипт в начале страницы (counter в build.mjs). Работает только на своём сервере: на демо и в файлах с диска адреса /api нет
 const ours = /^https?:$/.test(location.protocol) && !location.hostname.endsWith('github.io');
 const page = (location.pathname.replace(/(index)?\.html$/, '') || '/').slice(0, 120);
 const send = (url, data) => ours && navigator.sendBeacon?.(url, new Blob([JSON.stringify(data)], { type: 'application/json' }));
 const hit = type => send('/api/hit', { type, page, lang: document.documentElement.lang, from: document.referrer.slice(0, 300) });
-hit('view');
 document.addEventListener('click', e => {
   const href = e.target.closest('a')?.getAttribute('href') ?? '';
   if (href.startsWith('tel:')) hit('call');

@@ -2,6 +2,7 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<script>if (/^https?:$/.test(location.protocol) && !location.hostname.endsWith('github.io') && navigator.sendBeacon) navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({ type: 'view', page: (location.pathname.replace(/(index)?\.html$/, '') || '/').slice(0, 120), lang: document.documentElement.lang, from: document.referrer.slice(0, 300) })], { type: 'application/json' }))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1b3642">
 <title>Жарнама қызметтері — «ТАРБАҒАТАЙ» ЖШС</title>
@@ -19,12 +20,12 @@
 <link rel="preload" as="image" href="../img/ads-studio.webp?v=054c4870" fetchpriority="high">
 <link rel="stylesheet" href="../css/ads.css?v=2e3fed84">
 <script>document.documentElement.classList.add('js')</script>
-<script src="../js/common.js?v=39783d64" defer></script>
+<script src="../js/common.js?v=dade1bca" defer></script>
 <script src="../js/main.js?v=243028e8" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '281670f05650' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '0cc3479ed511' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
