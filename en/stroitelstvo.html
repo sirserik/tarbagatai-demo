@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../css/fonts.css?v=f22b7511">
 <link rel="stylesheet" href="../css/main.css?v=15802a0a">
 <link rel="preload" as="image" href="../img/build-site.webp?v=fa192466" fetchpriority="high">
-<link rel="stylesheet" href="../css/law.css?v=5e7e9fb0">
+<link rel="stylesheet" href="../css/law.css?v=69f57fbf">
 <link rel="stylesheet" href="../css/works.css?v=9f2d4149">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/common.js?v=9866ee10" defer></script>
@@ -26,7 +26,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '707a3fec39a3' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '439e32914d07' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();

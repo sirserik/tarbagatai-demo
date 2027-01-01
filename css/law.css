@@ -33,7 +33,7 @@
 .law .crumbs a { color: var(--gold); }
 .law h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.05; overflow-wrap: break-word; }
 .law-text > p { font-size: 1.06rem; margin: .9rem 0 1.4rem; color: #e6ecf7; }
-.law-team { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; padding: .2rem 1.1rem; border: 2px solid var(--gold); border-radius: 1.1rem; background: rgba(23, 39, 66, .45); }
+.law-team { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; padding: .2rem .6rem .2rem 1.1rem; border: 2px solid var(--gold); border-radius: 1.1rem; background: rgba(23, 39, 66, .45); }
 .law-team > svg { width: 2.6rem; color: var(--gold); flex: none; }
 /* Бегущая строка, как на главной (просьба заказчика 01.01) */
 .ticker { flex: 1; min-width: 0; overflow: hidden; padding: .3rem 0; border-left: 1px solid var(--gold); -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
@@ -41,9 +41,11 @@
 @media (hover: hover) { .law-team:hover .run { animation-play-state: paused; } }
 .run p { display: flex; align-items: center; white-space: nowrap; font-size: 1.06rem; font-weight: 500; line-height: 1.5; }
 .run b { color: var(--gold); font-size: 1.25em; font-weight: 700; }
-.run u { font-weight: 400; text-underline-offset: 4px; }
+.law-go { display: flex; align-items: center; gap: .4rem; flex: none; padding: .28rem .8rem; border-radius: 2rem; background: linear-gradient(#f6dc8d, #d9a941); color: #1b2c50; font-size: .9rem; white-space: nowrap; }   /* без неё не видно, что плашка нажимается */
+.law-go .arrow { width: 1.1rem; height: 1.1rem; transition: transform .2s; }
 .law-team:hover { background: rgba(23, 39, 66, .8); }
-.law-team:hover u { color: var(--gold); }
+.law-team:hover .arrow { transform: translateX(.2rem); }
+@media (max-width: 640px) { .law-team { gap: .7rem; padding-inline: 1rem .6rem; } .law-team > svg { display: none; } .law-team .ticker { border: 0; } }
 .star { width: .8rem; height: .8rem; margin: 0 .9rem; fill: var(--gold); flex: none; }
 @keyframes run { to { transform: translateX(-50%); } }
 .law-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; width: 114%; }
