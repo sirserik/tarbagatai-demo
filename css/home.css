@@ -17,7 +17,7 @@ a { color: inherit; text-decoration: none; }
 .ticker::before, .ticker::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(226, 183, 108, .75) 45%, rgba(226, 183, 108, .5) 75%, transparent); }
 .ticker::before { top: 0; }
 .ticker::after { bottom: 0; }
-.run { display: flex; width: max-content; animation: run 45s linear infinite; }
+.run { display: flex; width: max-content; animation: run var(--t, 45s) linear infinite; }
 .ticker:hover .run { animation-play-state: paused; }
 .run p { display: flex; align-items: center; white-space: nowrap; text-transform: uppercase; color: #ecca8c; font-size: .9375rem; }
 .star { width: .8rem; height: .8rem; margin: 0 .8rem; fill: #f0cf8e; flex: none; }
