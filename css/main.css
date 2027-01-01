@@ -132,7 +132,7 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
   .langs a { padding-inline: .35rem; }
 }
 @media (max-height: 520px) and (min-width: 641px) { .tabs { position: static; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { :not(.run), ::before, ::after { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; transform: none; } }
 
 /* Подвал направлений: логотип с названием слева, как в «Строительстве» (просьба заказчика 26.12) */
 .foot-line { display: block; padding-inline: 0; }

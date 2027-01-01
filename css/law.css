@@ -34,12 +34,19 @@
 .law .crumbs a { color: var(--gold); }
 .law h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.05; overflow-wrap: break-word; }
 .law-text > p { font-size: 1.06rem; margin: .9rem 0 1.4rem; color: #e6ecf7; }
-.law-team { display: inline-flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; padding: .7rem 1.3rem; border: 2px solid var(--gold); border-radius: 1.1rem; background: rgba(23, 39, 66, .45); }
-.law-team svg { width: 3.4rem; color: var(--gold); flex: none; }
-.law-team p { padding-left: 1rem; border-left: 1px solid var(--gold); font-size: 1.06rem; font-weight: 500; line-height: 1.3; }
-.law-team a { display: block; margin-top: .35rem; font-size: .875rem; font-weight: 400; color: #e6ecf7; text-decoration: underline; text-underline-offset: 3px; }
-.law-team a:hover { color: var(--gold); }
-.law-team b { color: var(--gold); font-size: 1.4em; font-weight: 700; }
+.law-team { display: flex; align-items: center; gap: 1rem; width: min(100%, 31rem); margin-bottom: 1.4rem; padding: .6rem 1.3rem; border: 2px solid var(--gold); border-radius: 1.1rem; background: rgba(23, 39, 66, .45); }
+.law-team > svg { width: 3.4rem; color: var(--gold); flex: none; }
+/* Бегущая строка, как на главной (просьба заказчика 01.01) */
+.ticker { flex: 1; min-width: 0; overflow: hidden; padding: .3rem 0; border-left: 1px solid var(--gold); -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+.run { display: flex; width: max-content; animation: run var(--t, 30s) linear infinite; }
+.ticker:focus-within .run { animation-play-state: paused; }
+@media (hover: hover) { .ticker:hover .run { animation-play-state: paused; } }
+.run p { display: flex; align-items: center; white-space: nowrap; font-size: 1.06rem; font-weight: 500; line-height: 1.5; }
+.run b { color: var(--gold); font-size: 1.4em; font-weight: 700; }
+.run a { font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+.run a:hover { color: var(--gold); }
+.star { width: .8rem; height: .8rem; margin: 0 .9rem; fill: var(--gold); flex: none; }
+@keyframes run { to { transform: translateX(-50%); } }
 .law-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; width: 114%; }
 .law .btn, .law .btn:hover { background: linear-gradient(#f6dc8d, #d9a941); color: #1b2c50; border-radius: 2rem; padding: .7rem .8rem .7rem 1.5rem; font-weight: 700; white-space: nowrap; box-shadow: 0 0 1.1rem rgba(240, 200, 95, .35); }
 .law .btn:hover { filter: brightness(1.07); }
