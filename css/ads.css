@@ -6,8 +6,6 @@
 
 .ads .top { background: var(--deep); color: #fff; box-shadow: none; }
 .ads .top .langs a + a { border-color: rgba(255, 255, 255, .3); }
-.ads .top .btn-line { background: none; border-color: var(--gold); color: #fff; }
-.ads .top .btn-line:hover { background: rgba(212, 175, 55, .2); }
 .ads .burger { color: #fff; }
 .ads .tabs { background: var(--petrol); border-color: rgba(255, 255, 255, .14); }
 .ads .tabs a { color: #fff; }

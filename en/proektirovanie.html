@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://tarbagatai.kz/img/design-studio.webp">
 <link rel="icon" type="image/png" href="../img/favicon.png?v=38644036">
 <link rel="stylesheet" href="../css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="../css/main.css?v=b112dc31">
+<link rel="stylesheet" href="../css/main.css?v=b82acfdf">
 <link rel="preload" as="image" href="../img/design-studio.webp?v=2fb11df7" fetchpriority="high">
-<link rel="stylesheet" href="../css/law.css?v=b09fbfcc">
+<link rel="stylesheet" href="../css/law.css?v=53d4d7f1">
 <link rel="stylesheet" href="../css/works.css?v=9f2d4149">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/common.js?v=9866ee10" defer></script>
@@ -26,7 +26,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '8854ec4ff975' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '7714635475eb' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -37,7 +37,7 @@
 <body class="inner law works teal">
 <header class="top"><div class="wrap">
 <a class="law-brand" href="./"><img src="../img/logo-120.webp?v=6ac0be5a" width="120" height="120" alt=""><span><b>TARBAGATAI LLP</b></span></a>
-<div class="top-menu" id="menu"><nav><a class="law-home" href="./" aria-label="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500 12 4l9 5.500M5 9.500V20m14-10.500V20M3 20h18M9 20v-5h6v5M9 11.500h1.500m3 0H15"/></svg><span>Home</span></a><a href="../en/reklamnye-uslugi">Advertising services</a><a href="../en/stroitelstvo">Construction</a><a href="../en/yuridicheskie-uslugi">Legal services</a><a href="../en/proektirovanie" aria-current="page">Design</a><a href="../en/ohothozyaystvo">Hunting and tourism</a><a class="law-contacts" href="kontakty">Contacts</a><a class="law-contacts" href="tel:+77011111877"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3 9 3.6l1.200 4.400-2 1.700a14 14 0 0 0 6.100 6.100l1.700-2 4.400 1.200.6 2.400c0 2-1.600 3.600-3.600 3.600C10 21 3 14 3 6.600 3 4.600 4.600 3 6.600 3z"/></svg>+77011111877</a></nav></div>
+<div class="top-menu" id="menu"><nav><a class="law-home" href="./" aria-label="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500 12 4l9 5.500M5 9.500V20m14-10.500V20M3 20h18M9 20v-5h6v5M9 11.500h1.500m3 0H15"/></svg><span>Home</span></a><a href="../en/reklamnye-uslugi">Advertising services</a><a href="../en/stroitelstvo">Construction</a><a href="../en/yuridicheskie-uslugi">Legal services</a><a href="../en/proektirovanie" aria-current="page">Design</a><a href="../en/ohothozyaystvo">Hunting and tourism</a><a class="law-contacts" href="tel:+77011111877"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3 9 3.6l1.200 4.400-2 1.700a14 14 0 0 0 6.100 6.100l1.700-2 4.400 1.200.6 2.400c0 2-1.600 3.600-3.600 3.600C10 21 3 14 3 6.600 3 4.600 4.600 3 6.600 3z"/></svg>+77011111877</a></nav></div>
 <nav class="langs" aria-label="Language"><a href="../kk/proektirovanie" lang="kk">ҚАЗ</a><a href="../proektirovanie" lang="ru">РУС</a><a href="../en/proektirovanie" lang="en" aria-current="true">ENG</a></nav>
 <a class="law-call" href="tel:+77011111877" aria-label="Call us: +77011111877" title="+77011111877"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3 9 3.6l1.200 4.400-2 1.700a14 14 0 0 0 6.100 6.100l1.700-2 4.400 1.200.6 2.400c0 2-1.600 3.600-3.600 3.600C10 21 3 14 3 6.600 3 4.600 4.600 3 6.600 3z"/></svg></a>
 <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Areas"><span></span></button>

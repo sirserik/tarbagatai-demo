@@ -16,13 +16,13 @@
 <meta property="og:image" content="https://tarbagatai.kz/img/logo.png">
 <link rel="icon" type="image/png" href="img/favicon.png?v=38644036">
 <link rel="stylesheet" href="css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="css/home.css?v=2adffb8b">
+<link rel="stylesheet" href="css/home.css?v=f84e9abd">
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/common.js?v=9866ee10" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '8854ec4ff975' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '7714635475eb' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -52,5 +52,5 @@
 <a class="card" style="--i:4" href="ohothozyaystvo">
 <svg class="sign" viewBox="18 20 264 250" aria-hidden="true"><path d="M28 147l60-67 50 58M109 103l42-61 53 66M60 112l11 9 11-9 11 9 12-9M125 80l12 10 13-10 13 10 13-9M222 82c6 8 15 5 22 2 11-4 20 2 21 12l11 10c-8 0-13 1-16 5-4 14 3 36-3 57-7 25-28 43-51 47-15 1-22-9-33-14-42-9-90 21-145 38l45-43c35-20 62-27 92-43 27-14 60-22 62-46 0-11-5-17-5-25zM47 222c30-8 52-24 84-27M225 124c9 3 17 9 21 17M168 199c-4-22 11-40 33-47M222 152c1 24-22 43-54 47M190 215l-4 33M207 214l5 33M174 254l12-7 11 6M201 252l11-5 16 4"/><circle cx="250" cy="96" r="1.500"/></svg><b>Охота и туризм</b><span>Перейти <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></nav>
 </main>
-<footer class="foot"><span>© ТОО «ТАРБАҒАТАЙ»</span><a class="enter" href="kontakty">Контакты</a><span><a class="enter" href="https://tarbagatai.kz/admin" rel="nofollow">Вход</a></span></footer>
+<footer class="foot"><span>© ТОО «ТАРБАҒАТАЙ»</span><span><a class="enter" href="https://tarbagatai.kz/admin" rel="nofollow">Вход</a></span></footer>
 </body></html>

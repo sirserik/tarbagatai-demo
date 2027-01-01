@@ -91,7 +91,7 @@ main { flex: 1; position: relative; display: flex; flex-direction: column; justi
 }
 @media (max-width: 680px) {
   .bar { column-gap: .5rem; }
-  .tel span, .gold span { display: none; }          /* остаётся трубка, номер есть в «Контактах» */
+  .tel span, .gold span { display: none; }          /* остаётся трубка */
   .gold b { display: inline; }
   .tel { padding: .6rem; }
   .tel .ico { width: 1.5rem; height: 1.5rem; }
