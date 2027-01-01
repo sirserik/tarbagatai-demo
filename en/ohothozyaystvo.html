@@ -13,7 +13,7 @@
 <meta property="og:title" content="Pheasant hunting in Kazakhstan — Қажымұқан">
 <meta property="og:description" content="Wild pheasant hunting near Almaty. For foreign guests we provide full support, including preparing and processing all documents required to import and use personal hunting firearms.">
 <meta property="og:image" content="https://tarbagatai.kz/img/hunt-hero.webp">
-<link rel="icon" type="image/png" href="../img/favicon.png?v=e7b81b8c">
+<link rel="icon" type="image/png" href="../img/favicon.png?v=38644036">
 <link rel="stylesheet" href="../css/fonts.css?v=678f40ed">
 <link rel="stylesheet" href="../css/hunt.css?v=a79686ec">
 <script>document.documentElement.classList.add('js')</script>
@@ -22,7 +22,7 @@
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '0cc3479ed511' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '82a8dd351f47' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();
@@ -73,5 +73,5 @@
 <button class="gold full">Send via WhatsApp <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><small class="keep full">We keep a copy of your request so it does not get lost.</small></form></div></section>
 </main>
 <dialog class="view" aria-label="Gallery"><img loading="lazy" src="../img/animal-pheasant.webp?v=c2fe3c99" alt=""><p></p><button class="close" data-close aria-label="Close">×</button><button data-go="-1" aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button data-go="1" aria-label="Next photo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></dialog>
-<footer class="foot wrap"><a class="foot-brand" href="./"><img loading="lazy" src="../img/logo-120.webp?v=f487e7a8" width="120" height="120" alt="">TARBAGATAI LLP</a><nav aria-label="Areas"><a href="../en/reklamnye-uslugi">Advertising services</a><a href="../en/stroitelstvo">Construction</a><a href="../en/yuridicheskie-uslugi">Legal services</a><a href="../en/proektirovanie">Design</a><a href="../en/ohothozyaystvo" aria-current="page">Hunting and tourism</a></nav></footer>
+<footer class="foot wrap"><a class="foot-brand" href="./"><img loading="lazy" src="../img/logo-120.webp?v=6ac0be5a" width="120" height="120" alt="">TARBAGATAI LLP</a><nav aria-label="Areas"><a href="../en/reklamnye-uslugi">Advertising services</a><a href="../en/stroitelstvo">Construction</a><a href="../en/yuridicheskie-uslugi">Legal services</a><a href="../en/proektirovanie">Design</a><a href="../en/ohothozyaystvo" aria-current="page">Hunting and tourism</a></nav></footer>
 </body></html>
