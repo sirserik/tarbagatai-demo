@@ -48,7 +48,7 @@ main { flex: 1; position: relative; display: flex; flex-direction: column; justi
 .card:hover, .card:focus-visible { transform: translateY(-.3rem); border-color: var(--gold); box-shadow: 0 .8rem 1.8rem rgba(0, 0, 0, .45); }
 .card:hover::after { left: 6%; right: 6%; }
 .sign { height: 4.5rem; width: 4.75rem; fill: none; stroke: var(--gold); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.card b { font: 700 clamp(.75rem, 1.16vw, 1.2rem)/1.2 Opium, Pragmatica, Inter, sans-serif; text-transform: uppercase; white-space: nowrap; margin: .8rem 0 .75rem; }
+.card b { font: 500 clamp(.75rem, 1.16vw, 1.2rem)/1.2 Opium, Pragmatica, Inter, sans-serif; text-transform: uppercase; white-space: nowrap; margin: .8rem 0 .75rem; }
 .card span { display: flex; align-items: center; gap: .6rem; color: var(--gold); }
 .card .arrow { transition: transform .2s; }
 .card:hover .arrow { transform: translateX(.3rem); }
