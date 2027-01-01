@@ -1,12 +1,3 @@
-// Логотип на главной слегка поворачивается за мышкой
-const logo = document.querySelector('.logo');
-if (logo && !calm && matchMedia('(hover: hover)').matches) {
-  addEventListener('pointermove', e => {
-    logo.style.setProperty('--ry', `${(e.clientX / innerWidth - .5) * 18}deg`);
-    logo.style.setProperty('--rx', `${(.5 - e.clientY / innerHeight) * 14}deg`);
-  });
-}
-
 // Кнопки «Обсудить задачу» открывают окно заявки
 const ask = document.getElementById('ask');
 document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => {
@@ -26,10 +17,3 @@ if (doc) {
 // Текущее направление в ленте всегда на виду
 const tab = document.querySelector('.tabs [aria-current]');
 if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - 20;
-
-// Шапка главной как тонкое стекло, пока страница не прокручена
-const bar = document.querySelector('.home .top');
-if (bar) {
-  const mark = () => bar.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', mark, { passive: true }); mark();
-}

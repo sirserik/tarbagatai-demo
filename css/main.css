@@ -25,37 +25,9 @@ ul, ol { list-style: none; }
 .btn-line:hover { border-color: var(--navy); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--navy); color: #fff; border-radius: 0.6875rem; padding: 0.5625rem 1.25rem; font-weight: 600; transition: background .2s; }
 .btn .arrow { transition: transform .2s; }
-.btn:hover, .card:hover .btn { background: #1a49b5; }
-.btn:hover .arrow, .card:hover .arrow { transform: translateX(0.25rem); }
+.btn:hover { background: #1a49b5; }
+.btn:hover .arrow { transform: translateX(0.25rem); }
 
-/* Главная */
-/* Фон главной — купленное фото Алматы (iStock 2210816575) целиком, во всю ширину; файл готовит src/pano.py (над фото продолжено небо).
-   .pano — просвет между логотипом и надписью. Фото отмеряется от логотипа: вершины (27% высоты фото) начинаются на 1.2vw ниже него,
-   поэтому логотип не закрывает ни горы, ни телебашню. Просвет растёт на высоких экранах, пока фото не видно целиком */
-.home { --gap: 8.8vw; background: #76b8ec; }
-.pano { position: relative; width: 100vw; flex: 1 0 var(--gap); min-height: var(--gap); max-height: 25.5vw; z-index: -2; }
-.pano::before { content: ""; position: absolute; left: 0; top: -26.55vw; width: 100%; aspect-ratio: 1600 / 833; background: linear-gradient(transparent 94%, #d8eefa), url(../img/home-almaty.webp?v=2) 0 0 / 100% 100%; }
-.pano::after { content: ""; position: absolute; left: 0; top: calc(25.5vw - 1px); width: 100%; height: 300vh; background: #d8eefa; }
-.home .cards { margin-bottom: 1rem; }
-.home .choose span { background: rgba(255, 255, 255, .84); border-radius: 2rem; padding: .05rem 1.1rem; }
-.home .foot { background: #f1f7fc; }
-.home main { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.625rem max(3.4vw, 1rem) 0; isolation: isolate; overflow: hidden; }
-.home main::before, .home main::after { content: ""; position: absolute; z-index: -1; top: 1rem; bottom: 0; width: 2.3vw; background: url(../img/ornament.svg?v=3) top / 100% auto no-repeat; opacity: .9; }
-.home main::before { left: .6vw; }
-.home main::after { right: .6vw; }
-.logo { width: clamp(8rem, 100svh - 25.7rem - var(--gap), 16vw); flex: none; margin-top: -.125rem; position: relative; }
-.logo::before { content: ""; position: absolute; inset: -55%; z-index: -1; background: repeating-conic-gradient(from 4deg, rgba(255, 255, 255, .3) 0 4deg, transparent 9deg 17deg, rgba(255, 255, 255, .16) 20deg 22deg, transparent 27deg 36deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
-.logo img { filter: drop-shadow(0 0.375rem 1rem rgba(11, 42, 120, .28)); }
-.choose { display: flex; align-items: center; gap: 1.75rem; width: min(70.3125rem, 86%); margin: 0.625rem 0; font-size: 1.125rem; text-align: center; color: var(--navy); }
-.choose::before, .choose::after { content: ""; flex: 1; height: 2px; background: rgba(255, 255, 255, .85); }
-.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; width: min(90rem, 100%); }
-.card { display: flex; flex-direction: column; background: #fff; border: 2px solid #fff; border-radius: 0.875rem; overflow: hidden; padding-bottom: 0.875rem; box-shadow: 0 0.25rem 0.875rem rgba(5, 60, 100, .18); transition: transform .2s, box-shadow .2s; }
-.card:hover { transform: translateY(-0.3125rem); box-shadow: 0 0.75rem 1.625rem rgba(5, 60, 100, .3); }
-.card img { width: 100%; aspect-ratio: 2.25; object-fit: cover; }
-.card-title { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem 0.5rem; white-space: nowrap; color: var(--navy); text-transform: uppercase; line-height: 1.2; font-size: clamp(0.6875rem, 1.12vw, 1rem); flex: 1; }
-.card-title b { min-width: 0; }
-.card .btn { align-self: center; }
-.card .btn, .card:hover .btn { background: linear-gradient(#e3c07b, #bd9048); color: #2a1f10; }
 .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0; padding: 0.625rem 1.25rem; font-size: 0.8125rem; color: var(--navy); }
 .foot .enter { display: inline-block; padding: .4rem; margin: -.4rem; color: inherit; opacity: .8; }
 .foot .enter:hover { opacity: 1; text-decoration: underline; }
@@ -90,18 +62,12 @@ ul, ol { list-style: none; }
 .inner .foot { background: var(--teal); }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 0.625rem 1.5rem; margin: 1.375rem 0 1.75rem; font-size: 1.125rem; color: var(--navy); }
 
-
-h1, h2, h3, .choose, .card-title b { font-family: Opium, Pragmatica, Inter, sans-serif; }
-.choose { font-weight: 500; font-size: 1.05rem; letter-spacing: .02em; }
+h1, h2, h3 { font-family: Opium, Pragmatica, Inter, sans-serif; }
 
 /* Меню */
 .top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
 body:not(.law) .top { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-/* Главная: шапка как стекло, фон и лучи просвечивают сквозь неё; при прокрутке подложка плотнее */
-.home main { margin-top: -3rem; padding-top: 3.625rem; }
-.home main::before, .home main::after { top: 4rem; }
 .top { transition: background .25s, box-shadow .25s; }
-body.home .top:not(.scrolled) { background: linear-gradient(rgba(255, 255, 255, .42), rgba(255, 255, 255, .16) 55%, rgba(255, 255, 255, .26)); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .75), 0 .25rem 1rem rgba(5, 60, 100, .16); -webkit-backdrop-filter: blur(3px) saturate(1.25); backdrop-filter: blur(3px) saturate(1.25); }
 .top .langs a + a { border-color: rgba(11, 42, 120, .3); }
 .top .btn-line { background: rgba(255, 255, 255, .5); border-color: rgba(11, 42, 120, .35); }
 .top .btn-line:hover { background: #fff; border-color: var(--navy); }
@@ -115,21 +81,7 @@ body.home .top:not(.scrolled) { background: linear-gradient(rgba(255, 255, 255, 
 .burger[aria-expanded="true"]::before { transform: rotate(45deg); }
 .burger[aria-expanded="true"]::after { transform: rotate(-45deg); }
 
-/* Движение на главной */
-.logo { transition: transform .25s ease-out; transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-.logo::before { animation: spin 90s linear infinite; }
-@keyframes spin { to { transform: rotate(1turn); } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.8rem); } }
-@keyframes pop { from { opacity: 0; transform: scale(.8); } }
-.logo img { animation: pop .7s cubic-bezier(.2, .9, .3, 1.15) backwards; }
-.choose { position: relative; z-index: 1; animation: rise .5s .25s backwards; }
-.card { animation: rise .55s calc(.3s + var(--i) * .08s) backwards; position: relative; }
-.card-pic { overflow: hidden; }
-.card-pic img { transition: transform .6s ease; }
-.card:hover .card-pic img, .card:focus-visible .card-pic img { transform: scale(1.09); }
-.card:active { transform: scale(.98); }
-.cards:has(.card:hover) .card:not(:hover) { filter: brightness(.9) saturate(.75); }
-.card { transition: transform .2s, box-shadow .2s, filter .25s; }
 
 /* Внутренние страницы: лента направлений, появление, окно заявки */
 .tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 3rem; z-index: 10; }
@@ -154,15 +106,6 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
 
 /* Планшет */
 @media (max-width: 1000px) {
-  .home { --gap: 25vw; }
-  .home main { padding-inline: 1.25rem; }
-  .home main::before, .home main::after { display: none; }
-  .logo { width: 29vw; }
-  .cards { grid-template-columns: repeat(6, 1fr); }
-  .card { grid-column: span 2; }
-  .card:nth-child(n + 4) { grid-column: span 3; }
-  .card:nth-child(n + 4) img { aspect-ratio: 2.6; }
-  .card-title { font-size: .875rem; }
   .services, .steps { grid-template-columns: 1fr 1fr; }
   .cta { flex-direction: column; align-items: flex-start; }
 }
@@ -177,25 +120,12 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
   .top-menu .tel { font-size: 1.1rem; padding: .5rem 0; }
   .top-menu .btn-line { text-align: center; padding: .7rem; }
   .langs a { padding: .6rem .5rem; }
-  .home .choose { font-size: clamp(.875rem, 4vw, 1rem); line-height: 1.3; justify-content: center; }
-  .home .choose span { border-radius: 1rem; padding: .2rem .7rem; }
-  .logo { width: 42vw; margin-top: .25rem; }
-  .choose { width: 100%; }
-  .choose::before, .choose::after { display: none; }
   .hero .wrap { grid-template-columns: 1fr; gap: 1.9rem; }
   .hero-logo { width: 7rem; right: -.5rem; }
   .cta { padding: 1.4rem; }
 }
-/* Телефон: карточки строкой, все пять видны почти сразу */
+/* Телефон */
 @media (max-width: 640px) {
-  .home main { justify-content: flex-start; }
-  .cards { grid-template-columns: 1fr; gap: .6rem; }
-  .card, .card:nth-child(n + 4) { grid-column: auto; display: grid; grid-template-columns: 26% minmax(0, 1fr) auto; align-items: center; padding: 0; }
-  .card-pic { align-self: stretch; }
-  .card img, .card:nth-child(n + 4) img { height: 100%; min-height: 5.6rem; aspect-ratio: auto; }
-  .card-title { min-height: 0; font-size: clamp(.625rem, 3.3vw, .875rem); padding: .5rem .25rem .5rem .6rem; justify-content: flex-start; }
-  .card .btn { width: 2.5rem; height: 2.5rem; padding: 0; gap: 0; margin-right: .6rem; font-size: 0; }
-  .card .btn .ico { width: 1.2rem; height: 1.2rem; }
   .services, .steps { grid-template-columns: 1fr; }
   .steps li { display: flex; gap: .9rem; align-items: center; }
   .steps li::before { margin: 0; flex: none; }
@@ -203,29 +133,10 @@ dialog select { -webkit-appearance: none; appearance: none; padding-right: 2.25r
   .foot span + span::before { content: none; }
 }
 @media (max-width: 370px) {
-  .card, .card:nth-child(n + 4) { grid-template-columns: 21% minmax(0, 1fr) auto; }
   .langs { font-size: .75rem; }
   .langs a { padding-inline: .35rem; }
 }
-/* Телефон боком: логотип и пять карточек на одном экране */
-/* Невысокое или широкое окно: карточки чуть ниже ростом, чтобы было видно город */
-@media (max-height: 800px) and (min-width: 1001px), (min-aspect-ratio: 7/4) and (min-width: 1001px) {
-  .card img { aspect-ratio: 2.6; }
-  .card { padding-bottom: .75rem; }
-  .card-title { min-height: 2.75rem; padding-block: .25rem; }
-  .home .cards { margin-bottom: .625rem; }
-}
-@media (max-height: 520px) and (min-width: 641px) {
-  .home { --gap: 10.5vw; }
-  .logo { width: 28vh; }
-  .choose { margin: .3rem 0; font-size: .9rem; }
-  .cards { grid-template-columns: repeat(5, 1fr); gap: .5rem; }
-  .card, .card:nth-child(n + 4) { grid-column: auto; padding-bottom: .5rem; }
-  .card:nth-child(n + 4) img { aspect-ratio: 2.25; }
-  .card-title { font-size: clamp(.5rem, 1.15vw, .69rem); min-height: 2rem; padding: .3rem; }
-  .card .btn { padding: .3rem .7rem; font-size: .8rem; }
-  .tabs { position: static; }
-}
+@media (max-height: 520px) and (min-width: 641px) { .tabs { position: static; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; transform: none; } }
 
 /* Подвал направлений: логотип с названием слева, как в «Строительстве» (просьба заказчика 26.12) */

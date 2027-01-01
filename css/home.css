@@ -1,0 +1,118 @@
+/* Главная по макету заказчика от 01.01.2027. Размеры в rem: на больших мониторах страница растёт целиком */
+html { font-size: clamp(100%, min(1.12vw, 2.05vh), 32px); background: var(--night); }
+:root { --night: #071628; --navy: #0f2039; --gold: #e2b76c; --bar: 5.5rem;
+  --photo: max(100vw, 128svh);          /* ширина фото города */
+  --peak: 40svh;                        /* высота, на которой стоят вершины; на фото они на 27,8% его ширины */
+  --mark: min(20vw, 36svh); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 1rem/1.5 Pragmatica, Inter, system-ui, sans-serif; color: #fff; background: var(--night); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ico { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Шапка с бегущей строкой */
+.bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 1.6rem; height: var(--bar); padding-inline: 3.4vw; background: linear-gradient(#10213c, #0e1f38); border-bottom: 1px solid #2c4468; }
+.ticker { flex: 1; min-width: 0; overflow: hidden; position: relative; padding: .55rem 0; -webkit-mask: linear-gradient(90deg, #000 86%, transparent); mask: linear-gradient(90deg, #000 86%, transparent); }
+.ticker::before, .ticker::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(226, 183, 108, .75) 45%, rgba(226, 183, 108, .5) 75%, transparent); }
+.ticker::before { top: 0; }
+.ticker::after { bottom: 0; }
+.run { display: flex; width: max-content; animation: run 45s linear infinite; }
+.ticker:hover .run { animation-play-state: paused; }
+.run p { display: flex; align-items: center; white-space: nowrap; text-transform: uppercase; color: #ecca8c; font-size: .9375rem; }
+.star { width: .8rem; height: .8rem; margin: 0 .8rem; fill: #f0cf8e; flex: none; }
+@keyframes run { to { transform: translateX(-50%); } }
+.langs { display: flex; }
+.langs a { padding: .2rem .65rem; line-height: 1.1; color: #a9b5c6; }
+.langs a + a { border-left: 1px solid #4b5f7d; }
+.langs a:hover { color: #fff; }
+.langs [aria-current] { color: #fff; font-weight: 700; }
+.tel { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.tel .ico { color: var(--gold); }
+.tel:hover { color: #ecca8c; }
+.gold { padding: .5rem 1rem; border-radius: .5rem; border: 1px solid #d9b271; background: linear-gradient(#d0a561, #a87d3e); font-weight: 700; white-space: nowrap; transition: filter .2s; }
+.gold:hover { filter: brightness(1.12); }
+
+/* Город и знак. Фото делает src/dusk.py: края сходят в --night. Знак стоит в координатах фото, маска прячет его за хребет */
+main { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 3.4vw 1.1rem; isolation: isolate; overflow-x: clip; }
+.view { position: absolute; z-index: -1; left: 50%; top: calc(var(--peak) - var(--bar) - .278 * var(--photo)); width: var(--photo); aspect-ratio: 1600 / 833; margin-left: calc(var(--photo) / -2); background: url(../img/home-dusk.webp?v=1) 0 0 / 100% 100%; }
+.mark { position: absolute; inset: 0; -webkit-mask: url(../img/home-ridge.svg?v=1) 0 0 / 100% 100%; mask: url(../img/home-ridge.svg?v=1) 0 0 / 100% 100%; }
+.mark img { position: absolute; left: 50%; top: calc(.278 * var(--photo) - .72 * var(--mark)); width: var(--mark); height: auto; margin-left: calc(var(--mark) / -2); opacity: .66; animation: show 1.2s backwards; }
+@keyframes show { from { opacity: 0; } }
+
+.choose { font-size: 1.15rem; line-height: 1.35; text-align: center; margin: 1rem 0 .9rem; text-shadow: 0 1px .5rem rgba(4, 14, 28, .9), 0 0 .2rem rgba(4, 14, 28, .7); }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; width: 100%; }
+.card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.15rem .5rem 1.05rem; border-radius: .85rem; border: 1px solid rgba(190, 172, 140, .5);
+  background: linear-gradient(rgba(16, 33, 58, .8), rgba(16, 34, 61, .95)); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); transition: transform .25s, border-color .25s, box-shadow .25s; animation: rise .55s calc(.15s + var(--i) * .08s) backwards; }
+.card::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, #f3d08e, transparent); transition: left .25s, right .25s; }
+.card:hover, .card:focus-visible { transform: translateY(-.3rem); border-color: var(--gold); box-shadow: 0 .8rem 1.8rem rgba(0, 0, 0, .45); }
+.card:hover::after { left: 6%; right: 6%; }
+.sign { height: 4.5rem; width: 4.75rem; fill: none; stroke: var(--gold); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.card b { font: 700 clamp(.75rem, 1.16vw, 1.2rem)/1.2 Opium, Pragmatica, Inter, sans-serif; text-transform: uppercase; white-space: nowrap; margin: .8rem 0 .75rem; }
+.card span { display: flex; align-items: center; gap: .6rem; color: var(--gold); }
+.card .arrow { transition: transform .2s; }
+.card:hover .arrow { transform: translateX(.3rem); }
+@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+.foot { position: relative; z-index: 1; display: flex; justify-content: center; gap: 1.2rem; padding: 0 1rem .7rem; font-size: .8125rem; color: #8d9bb0; }
+.foot .enter { display: inline-block; padding: .4rem; margin: -.4rem; }
+.foot .enter:hover { color: #fff; }
+
+/* Планшет: карточки в два ряда */
+@media (max-width: 1000px) {
+  :root { --bar: 7.5rem; --mark: min(44vw, 30svh); --peak: max(36svh, 21rem); }
+  .bar { flex-wrap: wrap; align-content: center; gap: .7rem 1.2rem; padding-inline: 1.25rem; }
+  .ticker { order: 1; flex: 0 0 100%; }
+  .langs { margin-right: auto; margin-left: -.65rem; }
+  main { padding: calc(var(--peak) - var(--bar) + 9rem) 1.25rem 1.25rem; }
+  .cards { grid-template-columns: repeat(6, 1fr); gap: .9rem; }
+  .card { grid-column: span 2; }
+  .card:nth-child(n + 4) { grid-column: span 3; }
+  .card b { font-size: clamp(.8rem, 1.9vw, 1.05rem); }
+}
+/* Телефон: карточки строкой */
+@media (max-width: 640px) {
+  :root { --bar: 6.9rem; --mark: min(62vw, 32svh); --peak: max(37svh, 19rem); --photo: max(100vw, 105svh); }
+  .bar { gap: .55rem .8rem; }
+  .langs a { padding: .55rem .6rem; }
+  .gold { padding: .45rem .8rem; }
+  .run p { font-size: .8125rem; }
+  main { padding: calc(var(--peak) - var(--bar) + 6.5rem) 1.25rem 1rem; }
+  .choose { font-size: clamp(.95rem, 4.3vw, 1.1rem); }
+  .tel { padding-block: .3rem; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .card, .card:nth-child(n + 4) { grid-column: auto; flex-direction: row; gap: .9rem; text-align: left; padding: .6rem .9rem; }
+  .sign { width: 3.1rem; height: 3rem; flex: none; }
+  .card b { flex: 1; margin: 0; font-size: clamp(.8rem, 3.9vw, 1rem); }
+  .card span { font-size: 0; gap: 0; }
+  .card .arrow { width: 1.4rem; height: 1.4rem; }
+}
+@media (max-width: 410px) {
+  .bar { column-gap: .5rem; }
+  .tel span { display: none; }          /* остаётся трубка, номер есть в «Контактах» */
+  .tel { padding: .6rem; }
+  .tel .ico { width: 1.5rem; height: 1.5rem; }
+}
+@media (max-width: 350px) {
+  .langs { font-size: .875rem; }
+  .langs a { padding-inline: .45rem; }
+  .gold { padding-inline: .6rem; font-size: .9rem; }
+  .tel { padding-inline: .2rem; }
+  .card, .card:nth-child(n + 4) { gap: .6rem; padding-inline: .7rem; }
+  .sign { width: 2.5rem; }
+  .card b { font-size: .75rem; }
+}
+/* Телефон боком */
+@media (max-height: 520px) and (min-width: 641px) {
+  :root { --bar: 3.2rem; --mark: 42svh; --peak: 52svh; --photo: 100vw; }
+  .bar { flex-wrap: nowrap; }
+  .ticker { order: 0; flex: 1; }
+  .langs { margin: 0; }
+  main { padding: calc(var(--peak) - var(--bar) + 1rem) 1.25rem .7rem; }
+  .choose { margin: .4rem 0; font-size: .95rem; }
+  .cards { grid-template-columns: repeat(5, 1fr); gap: .6rem; }
+  .card, .card:nth-child(n + 4) { grid-column: auto; padding: .6rem .25rem; }
+  .sign { width: 2.6rem; height: 2.5rem; }
+  .card b { font-size: clamp(.55rem, 1.32vw, .8rem); margin: .4rem 0; }
+  .card span { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

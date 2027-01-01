@@ -17,12 +17,12 @@
 <link rel="stylesheet" href="../css/fonts.css?v=678f40ed">
 <link rel="stylesheet" href="../css/hunt.css?v=a79686ec">
 <script>document.documentElement.classList.add('js')</script>
-<script src="../js/common.js?v=dade1bca" defer></script>
+<script src="../js/common.js?v=9866ee10" defer></script>
 <script src="../js/hunt.js?v=1d318888" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '82a8dd351f47' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '89efecf6ae47' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();

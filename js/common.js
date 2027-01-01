@@ -7,9 +7,11 @@ function setMenu(open) {
   burger.setAttribute('aria-expanded', open);
   menu.classList.toggle('open', open);
 }
+if (burger) {                                   // на главной меню нет: там сами карточки
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 document.addEventListener('click', e => { if (!e.target.closest('header') || e.target.closest('#menu a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+}
 
 // Блоки появляются, когда до них долистали
 const blocks = document.querySelectorAll('.services li, .steps li, .cta, .others a, .tours article, .gallery button, main h2, .intro, .emblem');
