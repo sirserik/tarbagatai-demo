@@ -259,3 +259,4 @@ form .gold { padding: 0.8125rem; }
 }
 @media (max-width: 340px) { .brand { gap: .35rem; } .brand img { width: 3.1rem; } .brand small { font-size: .56rem; } }
 .keep { font-size: .8125rem; opacity: .75; }
+.foot-brand { font-family: Opium, Pragmatica, Inter, sans-serif; font-weight: 500; }
