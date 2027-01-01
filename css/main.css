@@ -60,7 +60,7 @@ ul, ol { list-style: none; }
 .others a:hover { border-color: var(--blue); background: #f4f9fc; }
 .inner .foot { background: var(--teal); }
 
-h1, h2, h3 { font-family: Opium, Pragmatica, Inter, sans-serif; }
+h1, h2, h3 { font-family: Opium, Pragmatica, Inter, sans-serif; font-weight: 500; }
 
 /* Меню */
 .top { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }

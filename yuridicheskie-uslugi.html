@@ -15,17 +15,17 @@
 <meta property="og:description" content="Помогаем компаниям и частным лицам разобраться в документах, защитить свои интересы.">
 <meta property="og:image" content="https://tarbagatai.kz/img/law-office.webp">
 <link rel="icon" type="image/png" href="img/favicon.png?v=38644036">
-<link rel="stylesheet" href="css/fonts.css?v=678f40ed">
-<link rel="stylesheet" href="css/main.css?v=be86ce01">
+<link rel="stylesheet" href="css/fonts.css?v=f22b7511">
+<link rel="stylesheet" href="css/main.css?v=15802a0a">
 <link rel="preload" as="image" href="img/law-office.webp?v=b98338f8" fetchpriority="high">
-<link rel="stylesheet" href="css/law.css?v=4faf4c4a">
+<link rel="stylesheet" href="css/law.css?v=8ad04bf3">
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/common.js?v=9866ee10" defer></script>
 <script src="js/main.js?v=2097a340" defer></script>
 <script>(() => {
   const check = async () => { try {
     const now = (await (await fetch('/tarbagatai-demo/version.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(), key = 'fresh:' + location.pathname;
-    if (!/^[0-9a-f]{12}$/.test(now) || now === '606309e328de' || sessionStorage.getItem(key) === now) return;
+    if (!/^[0-9a-f]{12}$/.test(now) || now === '003e316eb848' || sessionStorage.getItem(key) === now) return;
     if ([...document.querySelectorAll('input, textarea')].some(e => e.value)) return;   // не терять начатую заявку
     sessionStorage.setItem(key, now);
     await fetch(location.href, { cache: 'reload' }); location.reload();

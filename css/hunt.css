@@ -3,7 +3,7 @@ html { font-size: clamp(100%, min(1.05vw, 2.05vh), 30px); }
 :root { --bg: #1d1812; --tint: #272018; --gold: #d2ab63; --gold2: #e6c688; --cream: #f6eedd; --text: #d9cfbd; --line: rgba(210, 171, 99, .38); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font: 1rem/1.55 Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+body { font: 1rem/1.55 Pragmatica, Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
@@ -11,7 +11,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 .wrap { width: min(70.125rem, 100% - 2.5rem); margin-inline: auto; }
 .ico { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-h1, h2, .brand b { font-family: "Source Serif 4", Georgia, serif; color: var(--cream); font-weight: 600; }
+h1, h2, h3, .brand b { font-family: Opium, Pragmatica, Inter, sans-serif; font-weight: 500; }
+h1, h2, .brand b { color: var(--cream); }
 
 .gold, .glass { display: inline-flex; align-items: center; justify-content: center; gap: 0.5625rem; border-radius: 0.375rem; padding: 0.5625rem 1.0625rem; font-weight: 500; text-transform: uppercase; font-size: 0.875rem; transition: filter .2s, background .2s; }
 .gold { background: linear-gradient(#e3c07b, #bd9048); color: #2a1f10; box-shadow: inset 0 1px rgba(255, 255, 255, .35), 0 2px 0.5rem rgba(0, 0, 0, .35); }
@@ -92,7 +93,7 @@ main h3 { color: var(--gold2); font-size: 1.1875rem; margin-bottom: 0.375rem; }
 .note { margin-top: 1rem; color: #b3a78f; }
 .steps { counter-reset: s; }
 .steps li { counter-increment: s; display: flex; gap: 1rem; align-items: baseline; padding: 0.875rem 0; border-bottom: 1px solid var(--line); color: var(--cream); }
-.steps li::before { content: counter(s); color: var(--gold); font: 600 1.5rem "Source Serif 4", serif; }
+.steps li::before { content: counter(s); color: var(--gold); font: 500 1.5rem Opium, Pragmatica, serif; }
 .gallery { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0.875rem; margin-top: 1.5rem; }
 .gallery img { width: 100%; height: 20rem; object-fit: cover; border-radius: 0.5rem; }
 .about { display: flex; align-items: center; justify-content: space-around; gap: 3rem; }

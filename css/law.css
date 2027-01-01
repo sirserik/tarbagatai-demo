@@ -1,8 +1,7 @@
 /* «Юридические услуги» по макету заказчика: тёмно-синий и золото */
 .law { --gold: #e9c25f; --edge: #5b7bab; background: linear-gradient(#1d3154, #2c4a75 45%, #2c4a75 60%, #203556) #172742;   /* сплошной цвет нужен айфону: им Safari красит полосу над шапкой */
-  color: #fff; font-family: Inter, system-ui, sans-serif; }
-.law h1, .law h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; color: #fff; }
-.law h3 { font-family: inherit; }
+  color: #fff; }
+.law h1, .law h2 { color: #fff; }
 
 /* Шапка */
 .law .top { background: linear-gradient(#172742, #1c2f50) #172742; color: #fff; box-shadow: 0 1px 0 var(--edge); }
@@ -34,15 +33,15 @@
 .law .crumbs a { color: var(--gold); }
 .law h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.05; overflow-wrap: break-word; }
 .law-text > p { font-size: 1.06rem; margin: .9rem 0 1.4rem; color: #e6ecf7; }
-.law-team { display: flex; align-items: center; gap: 1rem; width: min(100%, 31rem); margin-bottom: 1.4rem; padding: .6rem 1.3rem; border: 2px solid var(--gold); border-radius: 1.1rem; background: rgba(23, 39, 66, .45); }
-.law-team > svg { width: 3.4rem; color: var(--gold); flex: none; }
+.law-team { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; padding: .2rem 1.1rem; border: 2px solid var(--gold); border-radius: 1.1rem; background: rgba(23, 39, 66, .45); }
+.law-team > svg { width: 2.6rem; color: var(--gold); flex: none; }
 /* Бегущая строка, как на главной (просьба заказчика 01.01) */
 .ticker { flex: 1; min-width: 0; overflow: hidden; padding: .3rem 0; border-left: 1px solid var(--gold); -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
 .run { display: flex; width: max-content; animation: run var(--t, 30s) linear infinite; }
 .ticker:focus-within .run { animation-play-state: paused; }
 @media (hover: hover) { .ticker:hover .run { animation-play-state: paused; } }
 .run p { display: flex; align-items: center; white-space: nowrap; font-size: 1.06rem; font-weight: 500; line-height: 1.5; }
-.run b { color: var(--gold); font-size: 1.4em; font-weight: 700; }
+.run b { color: var(--gold); font-size: 1.25em; font-weight: 700; }
 .run a { font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
 .run a:hover { color: var(--gold); }
 .star { width: .8rem; height: .8rem; margin: 0 .9rem; fill: var(--gold); flex: none; }

@@ -1,8 +1,7 @@
 /* «Рекламные услуги» по макету заказчика от 26.12. Вместо белого фона — тона из его палитры */
 .ads { --petrol: #2e5668; --deep: #1b3642; --dusty: #7fa1b0; --graphite: #1a262d; --gold: #d4af37; --sand: #e5d3b3; --navy: #10283a; --teal: var(--petrol); --line: #c3d2d9;
   background: linear-gradient(#8fadba, var(--dusty)) var(--deep);   /* сплошной цвет красит полосу над шапкой на айфоне */
-  color: var(--graphite); font-family: Inter, system-ui, sans-serif; }
-.ads h1, .ads h2, .ads h3 { font-family: inherit; }
+  color: var(--graphite); }
 
 .ads .top { background: var(--deep); color: #fff; box-shadow: none; }
 .ads .top .langs a + a { border-color: rgba(255, 255, 255, .3); }
