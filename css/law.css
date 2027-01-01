@@ -38,12 +38,12 @@
 /* Бегущая строка, как на главной (просьба заказчика 01.01) */
 .ticker { flex: 1; min-width: 0; overflow: hidden; padding: .3rem 0; border-left: 1px solid var(--gold); -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
 .run { display: flex; width: max-content; animation: run var(--t, 30s) linear infinite; }
-.ticker:focus-within .run { animation-play-state: paused; }
-@media (hover: hover) { .ticker:hover .run { animation-play-state: paused; } }
+@media (hover: hover) { .law-team:hover .run { animation-play-state: paused; } }
 .run p { display: flex; align-items: center; white-space: nowrap; font-size: 1.06rem; font-weight: 500; line-height: 1.5; }
 .run b { color: var(--gold); font-size: 1.25em; font-weight: 700; }
-.run a { font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
-.run a:hover { color: var(--gold); }
+.run u { font-weight: 400; text-underline-offset: 4px; }
+.law-team:hover { background: rgba(23, 39, 66, .8); }
+.law-team:hover u { color: var(--gold); }
 .star { width: .8rem; height: .8rem; margin: 0 .9rem; fill: var(--gold); flex: none; }
 @keyframes run { to { transform: translateX(-50%); } }
 .law-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; width: 114%; }
